@@ -730,20 +730,66 @@
   </div>
 
   <!-- Gentle Breath & Grounding Modal -->
-  <div id="breathModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(15, 22, 36, 0.62); backdrop-filter: blur(4px);">
-    <div class="card w-full max-w-sm p-7 text-center space-y-5 relative">
-      <button id="closeBreathModalBtn" type="button" aria-label="Close breath pacer" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border text-lg transition" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">&times;</button>
+  <div id="breathModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(15, 22, 36, 0.68); backdrop-filter: blur(5px);">
+    <div class="card w-full max-w-sm p-7 text-center space-y-5 relative overflow-hidden">
+      <button id="closeBreathModalBtn" type="button" aria-label="Close breath pacer" class="absolute top-4 right-4 z-10 w-9 h-9 rounded-full flex items-center justify-center border text-lg transition" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">&times;</button>
       <div class="space-y-1">
-        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">Neshamah &middot; Breath</div>
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">Neshamah &middot; נְשָׁמָה</div>
         <h3 class="font-serif-editorial text-3xl font-semibold">Quiet Grounding</h3>
-        <p class="text-xs" style="color: var(--ink-muted);">Inhale softly (4s) &middot; Exhale slowly (6s)</p>
+        <p class="text-xs" style="color: var(--ink-muted);">Inhale softly (4s) &middot; Exhale slowly (7s)</p>
       </div>
-      <div class="flex items-center justify-center py-4">
-        <div id="breathCircle" class="w-36 h-36 rounded-full flex flex-col items-center justify-center text-white shadow-xl" style="background: radial-gradient(circle at 30% 30%, #D4A148, #1E3A5F); transition: transform 4s ease-in-out;">
-          <span id="breathPhaseLabel" class="font-serif-editorial text-2xl font-semibold">Ready</span>
-          <span id="breathCountLabel" class="text-xs opacity-90 mt-0.5">Tap Start</span>
+
+      <!-- Luminous Sacred Geometry Breathing Medallion -->
+      <div class="relative flex items-center justify-center h-56 my-1">
+        <!-- Soft Expanding Outer Halo -->
+        <div id="breathHalo" class="absolute w-44 h-44 rounded-full pointer-events-none" style="background: radial-gradient(circle, rgba(228,185,102,0.34) 0%, rgba(30,58,95,0.16) 55%, rgba(30,58,95,0) 75%); transition: transform 4s ease-in-out, opacity 4s ease-in-out; opacity: 0.65;"></div>
+
+        <!-- Secondary Subtle Ring -->
+        <div id="breathOuterRing" class="absolute w-48 h-48 rounded-full border pointer-events-none" style="border-color: rgba(212,161,72,0.28); transition: transform 4s ease-in-out, opacity 4s ease-in-out; opacity: 0.5;"></div>
+
+        <!-- Core Magen David & Olive Medallion -->
+        <div id="breathCircle" class="relative w-40 h-40 rounded-full flex items-center justify-center shadow-2xl" style="background: radial-gradient(circle at 32% 28%, #2C5282 0%, #162A46 62%, #0F1C30 100%); border: 1.5px solid rgba(232,192,115,0.72); transition: transform 4s ease-in-out;">
+          <svg viewBox="0 0 120 120" class="w-full h-full absolute inset-0 pointer-events-none" aria-hidden="true">
+            <defs>
+              <linearGradient id="goldStar" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#F7DFA4" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#C99234" stop-opacity="0.65"/>
+              </linearGradient>
+            </defs>
+            <!-- Delicate inner filigree ring -->
+            <circle cx="60" cy="60" r="53" fill="none" stroke="rgba(232,192,115,0.28)" stroke-width="0.7" stroke-dasharray="2 3"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="rgba(232,192,115,0.35)" stroke-width="0.6"/>
+            <!-- Subtle botanical crown dots (12 tribes / 12 months) -->
+            <g fill="rgba(244,210,138,0.65)">
+              <circle cx="60" cy="7" r="1.4"/>
+              <circle cx="86.5" cy="14.1" r="1.1"/>
+              <circle cx="105.9" cy="33.5" r="1.1"/>
+              <circle cx="113" cy="60" r="1.4"/>
+              <circle cx="105.9" cy="86.5" r="1.1"/>
+              <circle cx="86.5" cy="105.9" r="1.1"/>
+              <circle cx="60" cy="113" r="1.4"/>
+              <circle cx="33.5" cy="105.9" r="1.1"/>
+              <circle cx="14.1" cy="86.5" r="1.1"/>
+              <circle cx="7" cy="60" r="1.4"/>
+              <circle cx="14.1" cy="33.5" r="1.1"/>
+              <circle cx="33.5" cy="14.1" r="1.1"/>
+            </g>
+            <!-- Tasteful Magen David (two delicate interlaced equilateral triangles) -->
+            <polygon points="60,16 98,82 22,82" fill="none" stroke="url(#goldStar)" stroke-width="1.35" stroke-linejoin="round" opacity="0.78"/>
+            <polygon points="60,104 98,38 22,38" fill="none" stroke="url(#goldStar)" stroke-width="1.35" stroke-linejoin="round" opacity="0.78"/>
+            <!-- Soft center glow disk -->
+            <circle cx="60" cy="60" r="26" fill="rgba(15,28,48,0.58)" stroke="rgba(232,192,115,0.4)" stroke-width="0.6"/>
+          </svg>
+
+          <!-- Centered Text -->
+          <div class="relative z-10 flex flex-col items-center justify-center text-white leading-tight select-none">
+            <span id="breathHebrewWord" class="font-hebrew text-lg" style="color: #F4D28A;">נְשָׁמָה</span>
+            <span id="breathPhaseLabel" class="font-serif-editorial text-2xl font-semibold tracking-wide">Ready</span>
+            <span id="breathCountLabel" class="text-[11px] opacity-85 mt-0.5">4s in &middot; 7s out</span>
+          </div>
         </div>
       </div>
+
       <div class="flex items-center justify-center gap-2">
         <button id="startBreathBtn" type="button" class="btn-primary px-6 py-2 rounded-full text-sm font-semibold">Start</button>
         <button id="stopBreathBtn" type="button" class="px-5 py-2 rounded-full border text-sm font-medium" style="border-color: var(--border); color: var(--ink);">Reset</button>
@@ -1389,20 +1435,22 @@
         streakEl.textContent = streak === 0 ? 'Start your streak' : `${streak}-day morning streak`;
       }
 
-      // Last 7 days strip
+      // Current week strip (Sunday through Shabbat: S M T W T F S)
       const strip = document.getElementById('magic10WeekStrip');
       if (strip) {
         const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        const now = new Date();
+        const sunday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - now.getDay());
         const cells = [];
-        for (let offset = 6; offset >= 0; offset--) {
-          const d = new Date();
-          d.setDate(d.getDate() - offset);
+        for (let i = 0; i < 7; i++) {
+          const d = new Date(sunday.getFullYear(), sunday.getMonth(), sunday.getDate() + i);
           const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
           const done = state.magic10Days.includes(key);
-          const isToday = offset === 0;
+          const isToday = key === todayKey;
+          const isFuture = d > now && !isToday;
           cells.push(`
-            <div title="${key}${done ? ' — Completed' : ''}" class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold border ${isToday ? 'ring-1 ring-[#B07D2B]' : ''}" style="background-color: ${done ? 'var(--sage)' : 'var(--surface)'}; border-color: ${done ? 'var(--sage)' : 'var(--border)'}; color: ${done ? '#FFFFFF' : 'var(--ink-muted)'};">
-              ${done ? '✓' : dayLetters[d.getDay()]}
+            <div title="${key}${done ? ' — Completed' : isToday ? ' — Today' : ''}" class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold border ${isToday ? 'ring-2 ring-[#B07D2B]' : ''} ${isFuture ? 'opacity-45' : ''}" style="background-color: ${done ? 'var(--sage)' : 'var(--surface)'}; border-color: ${done ? 'var(--sage)' : 'var(--border)'}; color: ${done ? '#FFFFFF' : (isToday ? 'var(--primary)' : 'var(--ink-muted)')};">
+              ${done ? '✓' : dayLetters[i]}
             </div>
           `);
         }
@@ -1494,39 +1542,69 @@
     }
 
     let breathTimer = null;
+    let breathTick = null;
     let breathRunning = false;
     let breathStep = 0;
 
     function stopBreathPacer() {
       breathRunning = false;
       if (breathTimer) { clearTimeout(breathTimer); breathTimer = null; }
+      if (breathTick) { clearInterval(breathTick); breathTick = null; }
       const circle = document.getElementById('breathCircle');
-      circle.style.transition = 'transform 0.5s ease';
+      const halo = document.getElementById('breathHalo');
+      const ring = document.getElementById('breathOuterRing');
+      circle.style.transition = 'transform 0.6s ease';
       circle.style.transform = 'scale(1)';
+      if (halo) { halo.style.transition = 'transform 0.6s ease, opacity 0.6s ease'; halo.style.transform = 'scale(1)'; halo.style.opacity = '0.65'; }
+      if (ring) { ring.style.transition = 'transform 0.6s ease, opacity 0.6s ease'; ring.style.transform = 'scale(1)'; ring.style.opacity = '0.5'; }
+      document.getElementById('breathHebrewWord').textContent = 'נְשָׁמָה';
       document.getElementById('breathPhaseLabel').textContent = 'Ready';
-      document.getElementById('breathCountLabel').textContent = 'Tap Start';
+      document.getElementById('breathCountLabel').textContent = '4s in · 7s out';
       document.getElementById('startBreathBtn').textContent = 'Start';
     }
 
     function runBreathCycle() {
       if (!breathRunning) return;
+      if (breathTick) { clearInterval(breathTick); breathTick = null; }
       const circle = document.getElementById('breathCircle');
+      const halo = document.getElementById('breathHalo');
+      const ring = document.getElementById('breathOuterRing');
+      const hebrew = document.getElementById('breathHebrewWord');
       const phase = document.getElementById('breathPhaseLabel');
       const count = document.getElementById('breathCountLabel');
       const isInhale = (breathStep % 2 === 0);
+      const durationSec = isInhale ? 4 : 7;
+      let sec = 1;
+
       if (isInhale) {
+        hebrew.textContent = 'נְשָׁמָה';
         phase.textContent = 'Inhale';
-        count.textContent = '4 seconds';
+        count.textContent = `1 of ${durationSec}s`;
         circle.style.transition = 'transform 4s ease-in-out';
         circle.style.transform = 'scale(1.18)';
-        breathTimer = setTimeout(() => { breathStep++; runBreathCycle(); }, 4000);
+        if (halo) { halo.style.transition = 'transform 4s ease-in-out, opacity 4s ease-in-out'; halo.style.transform = 'scale(1.38)'; halo.style.opacity = '1'; }
+        if (ring) { ring.style.transition = 'transform 4s ease-in-out, opacity 4s ease-in-out'; ring.style.transform = 'scale(1.24)'; ring.style.opacity = '0.9'; }
       } else {
+        hebrew.textContent = 'שָׁלוֹם';
         phase.textContent = 'Exhale';
-        count.textContent = '6 seconds';
-        circle.style.transition = 'transform 6s ease-in-out';
-        circle.style.transform = 'scale(0.92)';
-        breathTimer = setTimeout(() => { breathStep++; runBreathCycle(); }, 6000);
+        count.textContent = `1 of ${durationSec}s`;
+        circle.style.transition = 'transform 7s ease-in-out';
+        circle.style.transform = 'scale(0.90)';
+        if (halo) { halo.style.transition = 'transform 7s ease-in-out, opacity 7s ease-in-out'; halo.style.transform = 'scale(0.88)'; halo.style.opacity = '0.45'; }
+        if (ring) { ring.style.transition = 'transform 7s ease-in-out, opacity 7s ease-in-out'; ring.style.transform = 'scale(0.92)'; ring.style.opacity = '0.35'; }
       }
+
+      breathTick = setInterval(() => {
+        if (!breathRunning) { clearInterval(breathTick); return; }
+        sec++;
+        if (sec <= durationSec) count.textContent = `${sec} of ${durationSec}s`;
+      }, 1000);
+
+      breathTimer = setTimeout(() => {
+        clearInterval(breathTick);
+        breathStep++;
+        runBreathCycle();
+      }, durationSec * 1000);
     }
 
     function renderReflections() {
