@@ -295,6 +295,59 @@
         </article>
       </div>
 
+      <!-- Embodied Wisdom / Shmirat HaGuf Card -->
+      <section class="card p-5 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style="color: var(--sage);">
+              <span>❋</span><span>Shmirat HaGuf &middot; Honor the Vessel</span>
+            </div>
+            <h2 class="font-serif-editorial text-2xl sm:text-3xl font-semibold leading-snug">Move Your Body, Steady Your Soul</h2>
+            <p id="bodyWisdomQuote" class="text-sm italic leading-relaxed" style="color: var(--ink-muted);">
+              &ldquo;Keeping the body healthy and strong is part of walking in the ways of the Divine.&rdquo; &mdash; Maimonides (Rambam)
+            </p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0 self-start sm:self-center">
+            <span id="movementStreakBadge" class="px-3 py-1.5 rounded-full text-xs font-semibold" style="background-color: var(--sage-soft); color: var(--sage);">
+              0 movement check-ins
+            </span>
+            <button id="openBreathBtn" type="button" class="px-3.5 py-1.5 rounded-full border text-xs font-medium transition hover:opacity-85" style="border-color: var(--gold); background-color: var(--gold-soft); color: var(--ink);">
+              1-Min Breath
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+          <div id="movementQuickPills" class="flex flex-wrap gap-2"></div>
+          <div class="flex items-center gap-1.5">
+            <span class="text-[11px] font-medium" style="color: var(--ink-muted);">Time:</span>
+            <div id="movementDurationPills" class="flex items-center gap-1"></div>
+          </div>
+        </div>
+
+        <!-- Magic 10 Morning Yoga Accountability Strip -->
+        <div class="card-soft p-4 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Morning Magic 10 Yoga</span>
+              <span id="magic10TodayStatus" class="text-[11px] font-semibold px-2 py-0.5 rounded-full" style="background-color: var(--surface); color: var(--ink-muted);">0 / 10 poses today</span>
+              <span id="magic10StreakBadge" class="text-[11px] font-medium" style="color: var(--gold);">0 morning streak</span>
+            </div>
+            <div id="magic10WeekStrip" class="flex items-center gap-1.5"></div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button id="openMagic10Btn" type="button" class="btn-primary px-4 py-2 rounded-full text-xs font-semibold">
+              Open Magic 10 Checklist
+            </button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t text-xs" style="border-color: var(--border);">
+          <span id="bodySuggestionText" style="color: var(--ink-muted);"><em>Halachah</em> literally means “to walk”—even 10 unhurried minutes outside counts as sacred practice.</span>
+          <button id="shuffleBodyWisdomBtn" type="button" class="underline font-medium shrink-0" style="color: var(--gold);">Another teaching</button>
+        </div>
+      </section>
+
       <!-- Daily Spiritual Check-In + Reflections -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <section class="lg:col-span-7 card p-6 sm:p-7 space-y-5">
@@ -643,6 +696,62 @@
     </div>
   </div>
 
+  <!-- Morning Magic 10 Yoga Modal -->
+  <div id="magic10Modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(15, 22, 36, 0.62); backdrop-filter: blur(4px);">
+    <div class="card w-full max-w-xl max-h-[88vh] overflow-y-auto p-6 sm:p-7 space-y-4 relative">
+      <button id="closeMagic10ModalBtn" type="button" aria-label="Close Magic 10 checklist" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border text-lg transition" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">&times;</button>
+
+      <div class="space-y-1 pr-6">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">Daily Morning Accountability</div>
+        <h3 class="font-serif-editorial text-3xl font-semibold">The Magic 10 Yoga Sequence</h3>
+        <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">Check off each posture as you move with steady breath (~10 minutes). Gentle modifications are always welcome.</p>
+      </div>
+
+      <!-- Progress bar -->
+      <div class="space-y-1.5">
+        <div class="flex items-center justify-between text-xs font-medium">
+          <span id="magic10ModalProgressText">0 of 10 completed</span>
+          <button id="resetMagic10Btn" type="button" class="underline text-[11px]" style="color: var(--ink-muted);">Reset today</button>
+        </div>
+        <div class="w-full h-2 rounded-full overflow-hidden" style="background-color: var(--surface-tint);">
+          <div id="magic10ProgressBar" class="h-full rounded-full transition-all duration-300" style="width: 0%; background: linear-gradient(90deg, #1E3A5F, #D4A148);"></div>
+        </div>
+      </div>
+
+      <div id="magic10Checklist" class="space-y-2"></div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t" style="border-color: var(--border);">
+        <button id="completeMagic10Btn" type="button" class="btn-primary px-5 py-2.5 rounded-full text-sm font-semibold">
+          Mark Today Complete &amp; Log
+        </button>
+        <span id="magic10TotalLabel" class="text-xs" style="color: var(--ink-muted);">0 mornings total</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gentle Breath & Grounding Modal -->
+  <div id="breathModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(15, 22, 36, 0.62); backdrop-filter: blur(4px);">
+    <div class="card w-full max-w-sm p-7 text-center space-y-5 relative">
+      <button id="closeBreathModalBtn" type="button" aria-label="Close breath pacer" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border text-lg transition" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">&times;</button>
+      <div class="space-y-1">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">Neshamah &middot; Breath</div>
+        <h3 class="font-serif-editorial text-3xl font-semibold">Quiet Grounding</h3>
+        <p class="text-xs" style="color: var(--ink-muted);">Inhale softly (4s) &middot; Exhale slowly (6s)</p>
+      </div>
+      <div class="flex items-center justify-center py-4">
+        <div id="breathCircle" class="w-36 h-36 rounded-full flex flex-col items-center justify-center text-white shadow-xl" style="background: radial-gradient(circle at 30% 30%, #D4A148, #1E3A5F); transition: transform 4s ease-in-out;">
+          <span id="breathPhaseLabel" class="font-serif-editorial text-2xl font-semibold">Ready</span>
+          <span id="breathCountLabel" class="text-xs opacity-90 mt-0.5">Tap Start</span>
+        </div>
+      </div>
+      <div class="flex items-center justify-center gap-2">
+        <button id="startBreathBtn" type="button" class="btn-primary px-6 py-2 rounded-full text-sm font-semibold">Start</button>
+        <button id="stopBreathBtn" type="button" class="px-5 py-2 rounded-full border text-sm font-medium" style="border-color: var(--border); color: var(--ink);">Reset</button>
+      </div>
+      <p class="text-[11px] italic" style="color: var(--ink-muted);">The Hebrew word for soul (<em>neshamah</em>) shares its root with breath (<em>neshimah</em>).</p>
+    </div>
+  </div>
+
   <!-- Toast -->
   <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-sm font-medium shadow-xl transition-all duration-300 opacity-0 pointer-events-none" style="background-color: var(--primary); color: #FFFFFF;">
     Saved
@@ -878,6 +987,40 @@
       }
     ];
 
+
+
+    // Grounded Jivamukti Magic 10 Morning Sequence (Sharon Gannon / Yoga International)
+    const MAGIC_10_POSES = [
+      { id: 1, name: 'Downward Facing Dog', breaths: '10 breaths', mod: 'Bend knees generously or use hands on a chair/wall to lengthen the spine.' },
+      { id: 2, name: 'Standing Forward Bend', breaths: '10 breaths', mod: 'Soft knees, hold opposite elbows, and let the neck fully release.' },
+      { id: 3, name: 'Squat (Garland Pose)', breaths: '10 breaths', mod: 'Place a rolled towel or cushion under your heels if they lift.' },
+      { id: 4, name: 'Teepee Twist', breaths: '5 breaths each side', mod: 'Seated with knees bent, feet planted; rotate gently from the ribcage.' },
+      { id: 5, name: 'Seated Spinal Twist', breaths: '5 breaths each side', mod: 'Easy cross-legged seat or sit on a folded blanket for tall posture.' },
+      { id: 6, name: 'Table Top (Half Upward Plank)', breaths: '10 breaths', mod: 'Lift hips comfortably; keep chin gently tucked or gaze softly forward.' },
+      { id: 7, name: 'Handstand', breaths: '15–25 breaths', mod: 'Gentle option: L-shape at the wall or Legs Up the Wall for calm inversion.' },
+      { id: 8, name: 'Standing Chest Stretch', breaths: '5 breaths', mod: 'Clasp hands behind back (or hold a towel/strap) and lift gently.' },
+      { id: 9, name: 'Side-Bending Upward Salute', breaths: '2 breaths each side (4×)', mod: 'Reach arms overhead and lengthen sideways without collapsing the waist.' },
+      { id: 10, name: 'Standing Spinal Roll', breaths: '16 breaths', mod: 'Slowly roll down and back up one vertebra at a time, honoring your pace.' }
+    ];
+
+    const MOVEMENT_OPTIONS = [
+      { id: 'walk', label: 'Walk Outside', icon: '🌿', sefirah: 'Netzach (Endurance)', tip: 'Try leaving your headphones off for 5 minutes and turning the walk into quiet gratitude.' },
+      { id: 'stretch', label: 'Gentle Stretch', icon: '🕊', sefirah: 'Chesed (Kindness)', tip: 'Unwind your shoulders, neck, and hips slowly—offer kindness to the joints that carry you.' },
+      { id: 'strength', label: 'Strength / Balance', icon: '◈', sefirah: 'Gevurah (Strength)', tip: 'Stand steady and notice your feet on the floor: building balance honors future resilience.' },
+      { id: 'dance', label: 'Dance / Joy', icon: '♫', sefirah: 'Tiferet (Harmony)', tip: 'Hasidic masters taught that joyful movement lifts heaviness faster than overthinking.' },
+      { id: 'rest', label: 'Rest & Breath', icon: '☾', sefirah: 'Malchut (Presence)', tip: 'Rest is sacred too—Shabbat reminds us that pausing replenishes our vessel.' }
+    ];
+
+    const MOVEMENT_DURATIONS = ['5 min', '15 min', '30+ min'];
+
+    const BODY_WISDOM = [
+      { quote: '“Keeping the body healthy and strong is part of walking in the ways of the Divine.”', source: 'Maimonides (Rambam), Mishneh Torah', note: 'Shmirat HaGuf—caring for your body—is honored as a spiritual foundation, never vanity.' },
+      { quote: '“Halachah literally means ‘the way to walk’—every steady step becomes a living practice.”', source: 'Jewish Linguistic Wisdom', note: 'Even 10 unhurried minutes outside counts as sacred movement.' },
+      { quote: '“The body is the violin through which the soul makes its music in this world.”', source: 'Hasidic Teaching', note: 'Gentle stretching, walking, or strength keeps the instrument in tune.' },
+      { quote: '“Blessed are You... who formed the human body with wisdom.”', source: 'Asher Yatzar (Morning Blessing)', note: 'Pause once today to thank your lungs, joints, and heartbeat for simply showing up.' },
+      { quote: '“The word neshamah (soul) shares its root with neshimah (breath).”', source: 'Hebrew Root Wisdom', note: 'Three slow exhales can reset a nervous system faster than a long lecture.' }
+    ];
+
     const MOODS = ['Grounded', 'Reflective', 'Grateful', 'Seeking Light', 'Tender', 'Hopeful'];
     const REFLECTION_PROMPTS = [
       'Where in your life right now is a quiet light asking for patience rather than urgency?',
@@ -1039,6 +1182,11 @@
       selectedParashaId: 'vayechi',
       checkInSefirahId: 'tiferet',
       selectedMood: 'Reflective',
+      selectedMovement: '',
+      movementDuration: '15 min',
+      magic10Checks: {},
+      magic10Days: [],
+      bodyWisdomIdx: 0,
       promptIndex: 0,
       reflections: [],
       bookmarks: [],
@@ -1192,6 +1340,195 @@
       });
     }
 
+
+
+    function getTodayISO() {
+      const d = new Date();
+      const yr = d.getFullYear();
+      const mo = String(d.getMonth() + 1).padStart(2, '0');
+      const da = String(d.getDate()).padStart(2, '0');
+      return `${yr}-${mo}-${da}`;
+    }
+
+    function calcMagic10Streak() {
+      if (!Array.isArray(state.magic10Days) || state.magic10Days.length === 0) return 0;
+      const set = new Set(state.magic10Days);
+      let streak = 0;
+      const d = new Date();
+      // Allow counting from yesterday if today isn't checked yet
+      const todayKey = getTodayISO();
+      if (!set.has(todayKey)) d.setDate(d.getDate() - 1);
+      for (let i = 0; i < 365; i++) {
+        const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        if (set.has(key)) {
+          streak++;
+          d.setDate(d.getDate() - 1);
+        } else {
+          break;
+        }
+      }
+      return streak;
+    }
+
+    function renderMagic10() {
+      const todayKey = getTodayISO();
+      const todayChecks = Array.isArray(state.magic10Checks[todayKey]) ? state.magic10Checks[todayKey] : [];
+      const doneCount = todayChecks.length;
+      const todayCompleted = state.magic10Days.includes(todayKey);
+      const streak = calcMagic10Streak();
+
+      const statusEl = document.getElementById('magic10TodayStatus');
+      if (statusEl) {
+        statusEl.textContent = todayCompleted ? '✓ Done today!' : `${doneCount} / 10 poses today`;
+        statusEl.style.backgroundColor = todayCompleted ? 'var(--sage-soft)' : 'var(--surface)';
+        statusEl.style.color = todayCompleted ? 'var(--sage)' : 'var(--ink-muted)';
+      }
+
+      const streakEl = document.getElementById('magic10StreakBadge');
+      if (streakEl) {
+        streakEl.textContent = streak === 0 ? 'Start your streak' : `${streak}-day morning streak`;
+      }
+
+      // Last 7 days strip
+      const strip = document.getElementById('magic10WeekStrip');
+      if (strip) {
+        const dayLetters = ['S', 'M', 'T', 'W', 'T', 'F', 'S'];
+        const cells = [];
+        for (let offset = 6; offset >= 0; offset--) {
+          const d = new Date();
+          d.setDate(d.getDate() - offset);
+          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+          const done = state.magic10Days.includes(key);
+          const isToday = offset === 0;
+          cells.push(`
+            <div title="${key}${done ? ' — Completed' : ''}" class="w-7 h-7 rounded-full flex items-center justify-center text-[10px] font-semibold border ${isToday ? 'ring-1 ring-[#B07D2B]' : ''}" style="background-color: ${done ? 'var(--sage)' : 'var(--surface)'}; border-color: ${done ? 'var(--sage)' : 'var(--border)'}; color: ${done ? '#FFFFFF' : 'var(--ink-muted)'};">
+              ${done ? '✓' : dayLetters[d.getDay()]}
+            </div>
+          `);
+        }
+        strip.innerHTML = cells.join('');
+      }
+
+      // Modal progress & list
+      const pct = Math.round((doneCount / MAGIC_10_POSES.length) * 100);
+      const bar = document.getElementById('magic10ProgressBar');
+      if (bar) bar.style.width = `${pct}%`;
+      const pTxt = document.getElementById('magic10ModalProgressText');
+      if (pTxt) pTxt.textContent = `${doneCount} of 10 completed`;
+      const totalEl = document.getElementById('magic10TotalLabel');
+      if (totalEl) totalEl.textContent = `${state.magic10Days.length} morning${state.magic10Days.length === 1 ? '' : 's'} total`;
+
+      const list = document.getElementById('magic10Checklist');
+      if (list) {
+        list.innerHTML = MAGIC_10_POSES.map(pose => {
+          const checked = todayChecks.includes(pose.id);
+          return `
+            <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer transition" style="background-color: ${checked ? 'var(--sage-soft)' : 'var(--surface-soft)'}; border-color: ${checked ? 'var(--sage)' : 'var(--border)'};">
+              <input type="checkbox" data-m10-pose="${pose.id}" ${checked ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded accent-[#3D6252] shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="text-sm font-semibold ${checked ? 'line-through opacity-75' : ''}">${pose.id}. ${escapeHtml(pose.name)}</span>
+                  <span class="text-[11px] font-medium" style="color: var(--gold);">${escapeHtml(pose.breaths)}</span>
+                </div>
+                <p class="text-[11px] leading-snug mt-0.5" style="color: var(--ink-muted);">${escapeHtml(pose.mod)}</p>
+              </div>
+            </label>
+          `;
+        }).join('');
+
+        list.querySelectorAll('[data-m10-pose]').forEach(cb => {
+          cb.addEventListener('change', () => {
+            const id = Number(cb.dataset.m10Pose);
+            const cur = Array.isArray(state.magic10Checks[todayKey]) ? [...state.magic10Checks[todayKey]] : [];
+            const idx = cur.indexOf(id);
+            if (cb.checked && idx < 0) cur.push(id);
+            if (!cb.checked && idx >= 0) cur.splice(idx, 1);
+            state.magic10Checks[todayKey] = cur;
+            safeSave('or_olam_magic10_checks', state.magic10Checks);
+            renderMagic10();
+          });
+        });
+      }
+    }
+
+    function renderBodyCard() {
+      const pills = document.getElementById('movementQuickPills');
+      pills.innerHTML = MOVEMENT_OPTIONS.map(m => `
+        <button type="button" data-move-id="${m.id}" class="filter-pill ${state.selectedMovement === m.id ? 'active' : ''} px-3 py-1.5 rounded-full text-xs font-medium">
+          ${m.icon} ${escapeHtml(m.label)}
+        </button>
+      `).join('');
+
+      pills.querySelectorAll('[data-move-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.moveId;
+          state.selectedMovement = state.selectedMovement === id ? '' : id;
+          const chosen = MOVEMENT_OPTIONS.find(x => x.id === state.selectedMovement);
+          document.getElementById('bodySuggestionText').textContent = chosen
+            ? `${chosen.sefirah}: ${chosen.tip}`
+            : 'Halachah literally means “to walk”—even 10 unhurried minutes outside counts as sacred practice.';
+          renderMagic10();
+      renderBodyCard();
+        });
+      });
+
+      const durPills = document.getElementById('movementDurationPills');
+      durPills.innerHTML = MOVEMENT_DURATIONS.map(d => `
+        <button type="button" data-move-dur="${d}" class="filter-pill ${state.movementDuration === d ? 'active' : ''} px-2.5 py-1 rounded-full text-[11px]">
+          ${d}
+        </button>
+      `).join('');
+      durPills.querySelectorAll('[data-move-dur]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.movementDuration = btn.dataset.moveDur;
+          renderMagic10();
+      renderBodyCard();
+        });
+      });
+
+      const w = BODY_WISDOM[state.bodyWisdomIdx % BODY_WISDOM.length];
+      document.getElementById('bodyWisdomQuote').textContent = `${w.quote} — ${w.source}`;
+
+      const moveCount = state.reflections.filter(r => r.movement).length;
+      document.getElementById('movementStreakBadge').textContent = `${moveCount} movement check-in${moveCount === 1 ? '' : 's'}`;
+    }
+
+    let breathTimer = null;
+    let breathRunning = false;
+    let breathStep = 0;
+
+    function stopBreathPacer() {
+      breathRunning = false;
+      if (breathTimer) { clearTimeout(breathTimer); breathTimer = null; }
+      const circle = document.getElementById('breathCircle');
+      circle.style.transition = 'transform 0.5s ease';
+      circle.style.transform = 'scale(1)';
+      document.getElementById('breathPhaseLabel').textContent = 'Ready';
+      document.getElementById('breathCountLabel').textContent = 'Tap Start';
+      document.getElementById('startBreathBtn').textContent = 'Start';
+    }
+
+    function runBreathCycle() {
+      if (!breathRunning) return;
+      const circle = document.getElementById('breathCircle');
+      const phase = document.getElementById('breathPhaseLabel');
+      const count = document.getElementById('breathCountLabel');
+      const isInhale = (breathStep % 2 === 0);
+      if (isInhale) {
+        phase.textContent = 'Inhale';
+        count.textContent = '4 seconds';
+        circle.style.transition = 'transform 4s ease-in-out';
+        circle.style.transform = 'scale(1.18)';
+        breathTimer = setTimeout(() => { breathStep++; runBreathCycle(); }, 4000);
+      } else {
+        phase.textContent = 'Exhale';
+        count.textContent = '6 seconds';
+        circle.style.transition = 'transform 6s ease-in-out';
+        circle.style.transform = 'scale(0.92)';
+        breathTimer = setTimeout(() => { breathStep++; runBreathCycle(); }, 6000);
+      }
+    }
+
     function renderReflections() {
       const list = document.getElementById('reflectionsList');
       const count = state.reflections.length;
@@ -1218,6 +1555,7 @@
               &times;
             </button>
           </div>
+          ${entry.movement ? `<div class="text-xs"><span class="font-semibold" style="color: var(--sage);">Body / Vessel:</span> ${escapeHtml(entry.movement)}</div>` : ''}
           ${entry.gratitude ? `<div class="text-xs"><span class="font-semibold" style="color: var(--gold);">Gratitude:</span> ${escapeHtml(entry.gratitude)}</div>` : ''}
           ${entry.note ? `<p class="text-sm leading-relaxed" style="color: var(--ink);">${escapeHtml(entry.note)}</p>` : ''}
         </div>
@@ -1227,6 +1565,8 @@
         btn.addEventListener('click', () => {
           state.reflections = state.reflections.filter(r => r.id !== btn.dataset.deleteReflection);
           safeSave('or_olam_reflections', state.reflections);
+          renderMagic10();
+      renderBodyCard();
           renderReflections();
           showToast('Reflection removed');
         });
@@ -1646,6 +1986,7 @@
       const lines = ['Or Olam — Personal Jewish Reflection Journal', '==============================================', ''];
       state.reflections.forEach(r => {
         lines.push(`${r.hebrewDate} | Focus: ${r.sefirahName} | Presence: ${r.mood}`);
+        if (r.movement) lines.push(`Body / Movement: ${r.movement}`);
         if (r.gratitude) lines.push(`Gratitude: ${r.gratitude}`);
         if (r.note) lines.push(`Reflection: ${r.note}`);
         lines.push('---');
@@ -1746,7 +2087,9 @@
         const payload = JSON.stringify({
           exportedAt: new Date().toISOString(),
           reflections: state.reflections,
-          bookmarks: state.bookmarks
+          bookmarks: state.bookmarks,
+          magic10Days: state.magic10Days,
+          magic10Checks: state.magic10Checks
         }, null, 2);
         downloadBlob(payload, 'or-olam-backup.json', 'application/json');
         showToast('Full backup downloaded (.json)');
@@ -1767,6 +2110,15 @@
               state.bookmarks = parsed.bookmarks;
               safeSave('or_olam_bookmarks', state.bookmarks);
             }
+            if (Array.isArray(parsed.magic10Days)) {
+              state.magic10Days = parsed.magic10Days;
+              safeSave('or_olam_magic10_days', state.magic10Days);
+            }
+            if (parsed.magic10Checks && typeof parsed.magic10Checks === 'object') {
+              state.magic10Checks = parsed.magic10Checks;
+              safeSave('or_olam_magic10_checks', state.magic10Checks);
+            }
+            renderMagic10();
             renderReflections();
             renderDatabaseCategories();
             renderDatabaseGrid();
@@ -1779,6 +2131,88 @@
         e.target.value = '';
       });
 
+      // Magic 10 Morning Yoga Accountability Modal
+      const magic10Modal = document.getElementById('magic10Modal');
+      document.getElementById('openMagic10Btn').addEventListener('click', () => {
+        renderMagic10();
+        magic10Modal.classList.remove('hidden'); magic10Modal.classList.add('flex');
+      });
+      document.getElementById('closeMagic10ModalBtn').addEventListener('click', () => {
+        magic10Modal.classList.add('hidden'); magic10Modal.classList.remove('flex');
+      });
+      magic10Modal.addEventListener('click', (e) => {
+        if (e.target.id === 'magic10Modal') {
+          magic10Modal.classList.add('hidden'); magic10Modal.classList.remove('flex');
+        }
+      });
+      document.getElementById('resetMagic10Btn').addEventListener('click', () => {
+        const todayKey = getTodayISO();
+        state.magic10Checks[todayKey] = [];
+        safeSave('or_olam_magic10_checks', state.magic10Checks);
+        renderMagic10();
+        showToast('Magic 10 checklist reset for today');
+      });
+      document.getElementById('completeMagic10Btn').addEventListener('click', async () => {
+        const todayKey = getTodayISO();
+        state.magic10Checks[todayKey] = MAGIC_10_POSES.map(p => p.id);
+        safeSave('or_olam_magic10_checks', state.magic10Checks);
+        if (!state.magic10Days.includes(todayKey)) {
+          state.magic10Days.push(todayKey);
+          safeSave('or_olam_magic10_days', state.magic10Days);
+          const m = CALENDAR_MONTHS[state.activeContextDate.monthKey];
+          const entry = {
+            id: 'm10_' + Date.now(),
+            hebrewDate: `${state.activeContextDate.dayNum} ${m.name.split(' ')[0]} 5787`,
+            gregorianDate: formatGregDate(m, state.activeContextDate.dayNum),
+            parasha: state.activeContextParasha,
+            sefirahName: 'Netzach & Malchut (Morning Vessel)',
+            mood: 'Grounded',
+            movement: 'Magic 10 Morning Yoga (10/10 poses)',
+            gratitude: 'Showing up for my morning practice',
+            note: 'Completed the Magic 10 sequence.',
+            timestamp: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+          };
+          state.reflections.unshift(entry);
+          safeSave('or_olam_reflections', state.reflections);
+          renderReflections();
+          renderMagic10();
+      renderBodyCard();
+          if (state.docSyncEnabled && state.docSyncUrl) await pushToGoogleDoc(entry);
+        }
+        renderMagic10();
+        magic10Modal.classList.add('hidden'); magic10Modal.classList.remove('flex');
+        showToast('Magic 10 complete! Kol HaKavod ✦');
+      });
+
+      // Embodied / Shmirat HaGuf & Breath Pacer
+      document.getElementById('shuffleBodyWisdomBtn').addEventListener('click', () => {
+        state.bodyWisdomIdx = (state.bodyWisdomIdx + 1) % BODY_WISDOM.length;
+        renderMagic10();
+      renderBodyCard();
+      });
+      const breathModal = document.getElementById('breathModal');
+      document.getElementById('openBreathBtn').addEventListener('click', () => {
+        breathModal.classList.remove('hidden'); breathModal.classList.add('flex');
+      });
+      document.getElementById('closeBreathModalBtn').addEventListener('click', () => {
+        stopBreathPacer();
+        breathModal.classList.add('hidden'); breathModal.classList.remove('flex');
+      });
+      breathModal.addEventListener('click', (e) => {
+        if (e.target.id === 'breathModal') {
+          stopBreathPacer();
+          breathModal.classList.add('hidden'); breathModal.classList.remove('flex');
+        }
+      });
+      document.getElementById('startBreathBtn').addEventListener('click', () => {
+        if (breathRunning) { stopBreathPacer(); return; }
+        breathRunning = true;
+        breathStep = 0;
+        document.getElementById('startBreathBtn').textContent = 'Pause';
+        runBreathCycle();
+      });
+      document.getElementById('stopBreathBtn').addEventListener('click', stopBreathPacer);
+
       // Check-in controls
       document.getElementById('promptShuffleBtn').addEventListener('click', () => {
         state.promptIndex = (state.promptIndex + 1) % REFLECTION_PROMPTS.length;
@@ -1789,7 +2223,9 @@
         e.preventDefault();
         const gratitude = document.getElementById('gratitudeInput').value.trim();
         const note = document.getElementById('reflectionInput').value.trim();
-        if (!gratitude && !note) { showToast('Add a word of gratitude or reflection first'); return; }
+        const moveObj = MOVEMENT_OPTIONS.find(x => x.id === state.selectedMovement);
+        const movementLabel = moveObj ? `${moveObj.label} (${state.movementDuration})` : '';
+        if (!gratitude && !note && !movementLabel) { showToast('Pick a movement, gratitude, or reflection first'); return; }
         const m = CALENDAR_MONTHS[state.activeContextDate.monthKey];
         const sef = SEFIROT.find(x => x.id === state.checkInSefirahId) || SEFIROT[5];
         const entry = {
@@ -1799,6 +2235,7 @@
           parasha: state.activeContextParasha,
           sefirahName: `${sef.name} (${sef.meaning})`,
           mood: state.selectedMood,
+          movement: movementLabel,
           gratitude, note,
           timestamp: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
         };
@@ -1806,6 +2243,9 @@
         safeSave('or_olam_reflections', state.reflections);
         document.getElementById('gratitudeInput').value = '';
         document.getElementById('reflectionInput').value = '';
+        state.selectedMovement = '';
+        renderMagic10();
+      renderBodyCard();
         renderReflections();
         if (state.docSyncEnabled && state.docSyncUrl) {
           await pushToGoogleDoc(entry);
@@ -1870,6 +2310,8 @@
       state.fontLarge = await loadPersisted('or_olam_font_large', false);
       state.reflections = await loadPersisted('or_olam_reflections', []);
       state.bookmarks = await loadPersisted('or_olam_bookmarks', []);
+      state.magic10Checks = await loadPersisted('or_olam_magic10_checks', {});
+      state.magic10Days = await loadPersisted('or_olam_magic10_days', []);
       state.docSyncUrl = await loadPersisted('or_olam_doc_url', '');
       state.docSyncEnabled = await loadPersisted('or_olam_doc_enabled', false);
 
@@ -1877,6 +2319,8 @@
       updateStorageHealthUI();
       initEvents();
       renderTodayContext();
+      renderMagic10();
+      renderBodyCard();
       renderCheckInControls();
       renderReflections();
       renderParashaView();
