@@ -1,4 +1,4 @@
-const CACHE_NAME = 'or-olam-v2';
+const CACHE_NAME = 'or-olam-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -38,7 +38,21 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Same-origin: cache-first for fast offline launch
+  // Network-first for HTML pages so GitHub Pages updates appear immediately
+  if (url.origin === self.location.origin && (req.mode === 'navigate' || url.pathname.endsWith('.html') || url.pathname.endsWith('/'))) {
+    event.respondWith(
+      fetch(req).then((resp) => {
+        if (resp && resp.status === 200) {
+          const copy = resp.clone();
+          caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
+        }
+        return resp;
+      }).catch(() => caches.match(req).then((cached) => cached || caches.match('./index.html')))
+    );
+    return;
+  }
+
+  // Cache-first for static images/icons/manifest
   if (url.origin === self.location.origin) {
     event.respondWith(
       caches.match(req).then((cached) => {
@@ -49,7 +63,7 @@ self.addEventListener('fetch', (event) => {
             caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
           }
           return resp;
-        }).catch(() => caches.match('./index.html'));
+        });
       })
     );
     return;
