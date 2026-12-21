@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Or Olam — Jewish Worldview &amp; Mystical Companion</title>
+
+  <!-- iPhone / PWA Install Support -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+  <meta name="theme-color" content="#1E3A5F" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Or Olam" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Frank+Ruhl+Libre:wght@400;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFFFF;
+      --surface-soft: #F3ECE1;
+      --surface-tint: #EAE0D0;
+      --ink: #1F242D;
+      --ink-muted: #556070;
+      --border: #E2D8C7;
+      --primary: #1E3A5F;
+      --primary-hover: #152B48;
+      --primary-soft: rgba(30, 58, 95, 0.08);
+      --gold: #B07D2B;
+      --gold-soft: rgba(176, 125, 43, 0.14);
+      --rose: #7A2E3A;
+      --rose-soft: rgba(122, 46, 58, 0.11);
+      --sage: #3D6252;
+      --sage-soft: rgba(61, 98, 82, 0.12);
+      --shadow: 0 10px 30px -12px rgba(31, 36, 45, 0.12);
+      --hero-scrim: linear-gradient(180deg, rgba(16, 26, 44, 0.25) 0%, rgba(16, 26, 44, 0.74) 100%);
+    }
+
+    body.theme-twilight {
+      --bg: #111827;
+      --surface: #1A2336;
+      --surface-soft: #222D45;
+      --surface-tint: #2B3854;
+      --ink: #F5EFE6;
+      --ink-muted: #B6C0D1;
+      --border: #313F5C;
+      --primary: #D9AD5B;
+      --primary-hover: #E8C073;
+      --primary-soft: rgba(217, 173, 91, 0.15);
+      --gold: #E4B966;
+      --gold-soft: rgba(228, 185, 102, 0.18);
+      --rose: #D97A87;
+      --rose-soft: rgba(217, 122, 135, 0.16);
+      --sage: #7EB89E;
+      --sage-soft: rgba(126, 184, 158, 0.16);
+      --shadow: 0 12px 34px -10px rgba(0, 0, 0, 0.45);
+      --hero-scrim: linear-gradient(180deg, rgba(11, 17, 30, 0.28) 0%, rgba(11, 17, 30, 0.85) 100%);
+    }
+
+    html { scroll-behavior: smooth; font-size: 16px; }
+    html.font-large { font-size: 18px; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.28s ease, color 0.28s ease;
+      overflow-x: hidden;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+
+    header.app-header {
+      padding-top: env(safe-area-inset-top);
+    }
+
+    .font-serif-editorial { font-family: 'Cormorant Garamond', Georgia, serif; }
+    .font-hebrew { font-family: 'Frank Ruhl Libre', 'Cormorant Garamond', serif; direction: rtl; }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      border-radius: 1.125rem;
+      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.28s ease;
+    }
+
+    .card-soft {
+      background-color: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+      transition: background-color 0.18s ease, transform 0.12s ease;
+    }
+    body.theme-twilight .btn-primary { color: #111827; }
+    .btn-primary:hover { background-color: var(--primary-hover); transform: translateY(-1px); }
+
+    .nav-pill { color: var(--ink-muted); transition: all 0.18s ease; white-space: nowrap; }
+    .nav-pill:hover { color: var(--ink); background-color: var(--surface-soft); }
+    .nav-pill.active { background-color: var(--primary); color: #FFFFFF; }
+    body.theme-twilight .nav-pill.active { color: #111827; }
+
+    .filter-pill {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      color: var(--ink-muted);
+      transition: all 0.16s ease;
+      white-space: nowrap;
+    }
+    .filter-pill:hover { border-color: var(--gold); color: var(--ink); }
+    .filter-pill.active {
+      background-color: var(--gold-soft);
+      border-color: var(--gold);
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .sef-node {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    .sef-node:hover { transform: translate(-50%, -50%) scale(1.09); }
+    .sef-node.active {
+      transform: translate(-50%, -50%) scale(1.13);
+      box-shadow: 0 0 0 4px var(--gold-soft), 0 0 24px rgba(176, 125, 43, 0.45);
+    }
+
+    .cal-cell {
+      border: 1px solid var(--border);
+      background-color: var(--surface);
+      transition: all 0.16s ease;
+    }
+    .cal-cell:hover { border-color: var(--gold); transform: translateY(-1px); }
+    .cal-cell.selected { border: 2px solid var(--primary); background-color: var(--primary-soft); }
+    .cal-cell.is-today { border: 2px solid var(--gold); }
+
+    .view-panel { display: none; animation: fadeIn 0.26s ease; }
+    .view-panel.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Sticky Header -->
+  <header class="app-header sticky top-0 z-40 backdrop-blur-md border-b" style="background-color: color-mix(in srgb, var(--bg) 88%, transparent); border-color: var(--border);">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-2">
+      <!-- Brand -->
+      <button id="brandBtn" type="button" class="flex items-center gap-2.5 text-left shrink-0 focus:outline-none">
+        <div class="w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #1E3A5F, #355C8C); color: #F4D28A;">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke-linejoin="round"/>
+            <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div class="leading-tight">
+          <div class="font-serif-editorial text-xl font-bold tracking-tight">Or Olam</div>
+          <div class="text-[11px] font-hebrew" style="color: var(--gold);">אוֹר עוֹלָם</div>
+        </div>
+      </button>
+
+      <!-- Desktop Single-Line Nav -->
+      <nav aria-label="Primary navigation" class="hidden md:flex items-center gap-1 p-1 rounded-full border" style="background-color: var(--surface); border-color: var(--border);">
+        <button type="button" data-view="today" class="nav-pill active px-3.5 py-1.5 rounded-full text-sm font-medium">Today</button>
+        <button type="button" data-view="parasha" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-medium">Parasha</button>
+        <button type="button" data-view="calendar" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-medium">Calendar</button>
+        <button type="button" data-view="database" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-medium">Database</button>
+        <button type="button" data-view="tree" class="nav-pill px-3.5 py-1.5 rounded-full text-sm font-medium">Tree of Life</button>
+      </nav>
+
+      <!-- Comfort & Sync Controls -->
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="fontSizeBtn" type="button" title="Toggle reading text size" class="px-2.5 py-1.5 rounded-full border text-xs font-semibold transition" style="background-color: var(--surface); border-color: var(--border); color: var(--ink);">
+          A+
+        </button>
+        <button id="themeBtn" type="button" title="Switch Parchment / Twilight theme" class="px-2.5 sm:px-3 py-1.5 rounded-full border text-xs font-medium flex items-center gap-1 transition" style="background-color: var(--surface); border-color: var(--border); color: var(--ink);">
+          <span id="themeIcon">☾</span>
+          <span id="themeLabel" class="hidden lg:inline">Twilight</span>
+        </button>
+        <button id="syncBtn" type="button" title="Sync &amp; Backup Settings" class="px-2.5 sm:px-3 py-1.5 rounded-full border text-xs font-medium flex items-center gap-1 transition" style="background-color: var(--surface); border-color: var(--border); color: var(--ink);">
+          <span>⚙</span>
+          <span class="hidden sm:inline">Backup</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Nav Strip -->
+    <div class="md:hidden px-4 pb-2.5 overflow-x-auto">
+      <div class="flex items-center gap-1.5 min-w-max">
+        <button type="button" data-view="today" class="nav-pill active px-3.5 py-1.5 rounded-full text-xs font-medium">Today</button>
+        <button type="button" data-view="parasha" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium">Parasha</button>
+        <button type="button" data-view="calendar" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium">Calendar</button>
+        <button type="button" data-view="database" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium">Database</button>
+        <button type="button" data-view="tree" class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium">Tree of Life</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 sm:px-6 py-6 sm:py-8 pb-24">
+
+    <!-- ==================== TODAY VIEW ==================== -->
+    <section id="view-today" class="view-panel active space-y-6">
+      <!-- Hero Banner -->
+      <div class="relative rounded-3xl overflow-hidden shadow-lg border" style="border-color: var(--border);">
+        <img
+          src="./hero-jerusalem.jpg"
+          alt="Jerusalem stone courtyard at golden twilight"
+          class="w-full h-64 sm:h-80 object-cover object-center"
+        />
+        <div class="absolute inset-0" style="background: var(--hero-scrim);"></div>
+        <div class="absolute inset-0 p-6 sm:p-10 flex flex-col justify-between text-white">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span id="todayBadge" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full text-xs font-medium tracking-wide uppercase backdrop-blur-sm" style="background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.28);">
+              Today in the Jewish World
+            </span>
+            <button id="returnTodayBtn" type="button" class="hidden px-3 py-1 rounded-full text-xs font-medium backdrop-blur-sm" style="background: rgba(228,185,102,0.28); border: 1px solid rgba(228,185,102,0.6);">
+              Return to Today (11 Tevet)
+            </button>
+          </div>
+          <div class="space-y-2 max-w-2xl">
+            <div class="flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <h1 id="heroHebrewDate" class="font-serif-editorial text-3xl sm:text-5xl font-semibold tracking-tight">11 Tevet 5787</h1>
+              <span id="heroHebrewScript" class="font-hebrew text-xl sm:text-2xl opacity-90" style="color: #F4D28A;">י״א בְּטֵבֵת תשפ״ז</span>
+            </div>
+            <p id="heroGregorianSubtitle" class="text-sm sm:text-base text-white/90">Monday, December 21, 2026 &middot; Week of Parashat Vayechi</p>
+            <p id="heroDailyBlessing" class="font-serif-editorial italic text-lg sm:text-xl text-white/95 pt-1">
+              &ldquo;Holding grief and gratitude side by side is a signature of Jewish memory—honoring fragility while treasuring resilience.&rdquo;
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Meaning Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 sm:gap-5">
+        <article class="card p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">
+              <span>✦</span><span>Mystical Lens</span>
+            </div>
+            <h2 id="todayMysticalTitle" class="font-serif-editorial text-2xl font-semibold leading-snug">Hidden Light in Deep Winter</h2>
+            <p id="todayMysticalBody" class="text-sm leading-relaxed" style="color: var(--ink-muted);">
+              Tevet arrives right as Chanukah’s outer flames settle and the nights reach their longest stillness. In Kabbalistic tradition, this is the season when light turns inward—inviting quiet steadiness, healing old fractures, and noticing the spark hidden inside ordinary days.
+            </p>
+          </div>
+          <div class="pt-2 border-t flex items-center justify-between gap-2 text-xs" style="border-color: var(--border);">
+            <span id="todaySefirahHint" class="font-medium" style="color: var(--primary);">Check-in focus: Tiferet</span>
+            <button id="openTreeFromToday" type="button" class="underline font-medium whitespace-nowrap shrink-0" style="color: var(--gold);">Explore Sefirot</button>
+          </div>
+        </article>
+
+        <article class="card p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style="color: var(--rose);">
+              <span>◈</span><span>History &amp; Memory</span>
+            </div>
+            <h2 id="todayHistoryTitle" class="font-serif-editorial text-2xl font-semibold leading-snug">Why This Day Matters</h2>
+            <ul id="todayHistoryList" class="text-sm leading-relaxed space-y-2.5" style="color: var(--ink-muted);"></ul>
+          </div>
+          <div class="pt-2 border-t flex items-center justify-between text-xs" style="border-color: var(--border);">
+            <span id="todaySeasonLabel" style="color: var(--ink-muted);">Tevet 5787</span>
+            <button id="openCalFromToday" type="button" class="underline font-medium whitespace-nowrap shrink-0" style="color: var(--primary);">View Calendar</button>
+          </div>
+        </article>
+
+        <article class="card p-5 sm:p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider" style="color: var(--sage);">
+              <span>❖</span><span>Weekly Torah &amp; Life</span>
+            </div>
+            <h2 id="todayParashaTitle" class="font-serif-editorial text-2xl font-semibold leading-snug">Parashat Vayechi</h2>
+            <p id="todayParashaRef" class="text-xs font-medium" style="color: var(--gold);">Genesis 47:28–50:26 &middot; Haftarah: 1 Kings 2:1–12</p>
+            <p id="todayParashaLifeHook" class="text-sm leading-relaxed" style="color: var(--ink-muted);">
+              &ldquo;And he lived&rdquo;—even in exile, Jacob blesses his grandchildren with words parents still whisper on Friday nights. This week invites us to notice what love we are passing forward.
+            </p>
+            <div id="todayStudyList" class="text-xs space-y-1 pt-1" style="color: var(--ink-muted);"></div>
+          </div>
+          <div class="pt-2 border-t flex items-center justify-between text-xs" style="border-color: var(--border);">
+            <span>Read &middot; Connect to Life</span>
+            <button id="openParashaFromToday" type="button" class="underline font-medium whitespace-nowrap shrink-0" style="color: var(--sage);">Open Parasha Guide</button>
+          </div>
+        </article>
+      </div>
+
+      <!-- Daily Spiritual Check-In + Reflections -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <section class="lg:col-span-7 card p-6 sm:p-7 space-y-5">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div>
+              <h2 class="font-serif-editorial text-3xl font-semibold">Daily Spiritual Check-In</h2>
+              <p class="text-sm mt-1" style="color: var(--ink-muted);">Pause for two quiet minutes to name what is stirring in your heart and set one gentle intention.</p>
+            </div>
+            <span id="streakBadge" class="px-3 py-1 rounded-full text-xs font-semibold" style="background-color: var(--gold-soft); color: var(--ink);">
+              0 reflections saved
+            </span>
+          </div>
+
+          <form id="checkInForm" class="space-y-5">
+            <div class="space-y-2">
+              <label class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">1. Choose Your Inner Sefirah (Soul Focus)</label>
+              <div id="checkInSefirotGrid" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="space-y-2">
+              <label class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">2. How Is Your Spirit Arriving Today?</label>
+              <div id="moodPills" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="gratitudeInput" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">3. One Small Blessing or Spark of Gratitude</label>
+              <input
+                id="gratitudeInput"
+                type="text"
+                placeholder="e.g., Warm tea in the quiet morning, a kind word from family..."
+                class="w-full rounded-xl px-4 py-2.5 text-sm border focus:outline-none focus:ring-2"
+                style="background-color: var(--surface-soft); border-color: var(--border); color: var(--ink);"
+              />
+            </div>
+
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="reflectionInput" class="text-xs font-semibold uppercase tracking-wider" style="color: var(--ink-muted);">4. Reflection &amp; Kavanah (Intention)</label>
+                <button id="promptShuffleBtn" type="button" class="text-xs font-medium underline" style="color: var(--gold);">New prompt</button>
+              </div>
+              <p id="activePromptText" class="italic font-serif-editorial text-lg leading-snug" style="color: var(--primary);">
+                &ldquo;Where in your life right now is a quiet light asking for patience rather than urgency?&rdquo;
+              </p>
+              <textarea
+                id="reflectionInput"
+                rows="3"
+                placeholder="Write a few honest lines just for yourself..."
+                class="w-full rounded-xl px-4 py-3 text-sm border focus:outline-none focus:ring-2 resize-y"
+                style="background-color: var(--surface-soft); border-color: var(--border); color: var(--ink);"
+              ></textarea>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+              <button type="submit" class="btn-primary px-6 py-2.5 rounded-full text-sm font-semibold shadow-sm">
+                Save Today&rsquo;s Check-In
+              </button>
+              <span id="storageMiniStatus" class="text-xs" style="color: var(--ink-muted);">Saved privately on your device</span>
+            </div>
+          </form>
+        </section>
+
+        <!-- Reflections Log -->
+        <aside class="lg:col-span-5 card p-6 sm:p-7 flex flex-col justify-between gap-5">
+          <div class="space-y-4">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-serif-editorial text-2xl font-semibold">My Reflections</h3>
+              <div class="flex items-center gap-1.5">
+                <button id="shareJournalBtn" type="button" class="text-xs px-3 py-1.5 rounded-full border font-medium transition hover:opacity-80" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">
+                  Share / Save
+                </button>
+              </div>
+            </div>
+            <div id="reflectionsList" class="space-y-3 max-h-[430px] overflow-y-auto pr-1"></div>
+          </div>
+
+          <div class="card-soft p-4 space-y-1.5">
+            <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">A Gentle Practice</div>
+            <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+              In Hasidic wisdom, even a single sincere moment of inner turning—<em>hitbodedut</em>—opens a doorway. You can also connect a private Google Doc under <strong>Backup</strong> so every reflection saves safely to your Google account.
+            </p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ==================== PARASHA & LIFE VIEW ==================== -->
+    <section id="view-parasha" class="view-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+        <div>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold">Weekly Parasha &amp; Your Life</h2>
+          <p class="text-sm mt-1 max-w-2xl" style="color: var(--ink-muted);">
+            Each week, Jewish communities around the world read the same portion of Torah. Explore what this week&rsquo;s story is about, its mystical heart, and how it speaks directly to everyday life.
+          </p>
+        </div>
+        <span class="text-xs px-3 py-1.5 rounded-full border self-start font-medium" style="border-color: var(--gold); background-color: var(--gold-soft); color: var(--ink);">
+          This Week: Vayechi
+        </span>
+      </div>
+
+      <!-- Horizontal Parasha Selector -->
+      <div class="overflow-x-auto pb-1">
+        <div id="parashaSelectorBar" class="flex items-center gap-2 min-w-max"></div>
+      </div>
+
+      <!-- Active Parasha Reading Card -->
+      <div id="parashaDetailCard" class="space-y-5"></div>
+    </section>
+
+    <!-- ==================== CALENDAR VIEW ==================== -->
+    <section id="view-calendar" class="view-panel space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold">Sacred Calendar</h2>
+          <p class="text-sm mt-1" style="color: var(--ink-muted);">Switch between the daily <strong>Month View</strong> and the full <strong>Year View</strong> to look ahead at holidays through 5789 (2029).</p>
+        </div>
+        <!-- Month / Year Mode Switcher -->
+        <div id="calModeToggle" class="flex items-center gap-1 p-1 rounded-full border self-start" style="background-color: var(--surface); border-color: var(--border);">
+          <button type="button" data-cal-mode="month" class="nav-pill active px-4 py-1.5 rounded-full text-xs font-semibold">Month View</button>
+          <button type="button" data-cal-mode="year" class="nav-pill px-4 py-1.5 rounded-full text-xs font-semibold">Year View</button>
+        </div>
+      </div>
+
+      <!-- MONTH VIEW PANEL -->
+      <div id="calMonthContainer" class="space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div id="monthTabs" class="flex items-center gap-1.5 p-1 rounded-full border self-start" style="background-color: var(--surface); border-color: var(--border);">
+            <button type="button" data-month="tevet" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-medium border-transparent">Tevet 5787</button>
+            <button type="button" data-month="shevat" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border-transparent">Shevat 5787</button>
+            <button type="button" data-month="adar1" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border-transparent">Adar I 5787</button>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="calFilterPills">
+            <button type="button" data-filter="all" class="filter-pill active px-3 py-1.5 rounded-full text-xs">All Days</button>
+            <button type="button" data-filter="shabbat" class="filter-pill px-3 py-1.5 rounded-full text-xs">Shabbat</button>
+            <button type="button" data-filter="holiday" class="filter-pill px-3 py-1.5 rounded-full text-xs">Holidays</button>
+            <button type="button" data-filter="rosh" class="filter-pill px-3 py-1.5 rounded-full text-xs">Rosh Chodesh</button>
+            <button type="button" data-filter="history" class="filter-pill px-3 py-1.5 rounded-full text-xs">History</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <div class="lg:col-span-8 card p-4 sm:p-5 space-y-3">
+            <div class="flex items-baseline justify-between gap-2 pb-1">
+              <h3 id="calMonthHeading" class="font-serif-editorial text-2xl font-semibold">Tevet 5787</h3>
+              <span id="calMonthSubheading" class="text-xs font-medium" style="color: var(--ink-muted);">December 11, 2026 – January 8, 2027</span>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-semibold uppercase tracking-wide" style="color: var(--ink-muted);">
+              <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Shabbat</div>
+            </div>
+            <div id="calendarGrid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+
+          <aside id="calDetailPanel" class="lg:col-span-4 card p-5 sm:p-6 space-y-4"></aside>
+        </div>
+      </div>
+
+      <!-- YEAR VIEW PANEL -->
+      <div id="calYearContainer" class="hidden space-y-5">
+        <div class="card p-4 sm:p-5 space-y-4">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div id="yearTabs" class="flex flex-wrap items-center gap-1.5 p-1 rounded-full border self-start" style="background-color: var(--surface-soft); border-color: var(--border);">
+              <button type="button" data-year="5787" class="filter-pill active px-3.5 py-1.5 rounded-full text-xs font-medium border-transparent">5787 (2026–2027)</button>
+              <button type="button" data-year="5788" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border-transparent">5788 (2027–2028)</button>
+              <button type="button" data-year="5789" class="filter-pill px-3.5 py-1.5 rounded-full text-xs font-medium border-transparent">5789 (2028–2029)</button>
+            </div>
+            <div class="relative flex-1 max-w-sm">
+              <input
+                id="yearSearchInput"
+                type="search"
+                placeholder="Find a holiday (e.g., Passover, Purim, Hanukkah)..."
+                class="w-full rounded-xl pl-9 pr-3 py-2 text-xs border focus:outline-none focus:ring-2"
+                style="background-color: var(--surface-soft); border-color: var(--border); color: var(--ink);"
+              />
+              <span class="absolute left-3 top-2 text-xs opacity-60">⌕</span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div id="yearFilterPills" class="flex flex-wrap gap-1.5">
+              <button type="button" data-yfilter="all" class="filter-pill active px-3 py-1.5 rounded-full text-xs">All Holidays</button>
+              <button type="button" data-yfilter="high" class="filter-pill px-3 py-1.5 rounded-full text-xs">High Holy Days</button>
+              <button type="button" data-yfilter="major" class="filter-pill px-3 py-1.5 rounded-full text-xs">Major Festivals</button>
+              <button type="button" data-yfilter="minor" class="filter-pill px-3 py-1.5 rounded-full text-xs">Minor &amp; Cultural</button>
+              <button type="button" data-yfilter="fast" class="filter-pill px-3 py-1.5 rounded-full text-xs">Fasts &amp; Memory</button>
+            </div>
+            <span id="yearNoteBadge" class="text-xs font-medium" style="color: var(--gold);">5787 is a Jewish Leap Year (Adar I &amp; II)</span>
+          </div>
+        </div>
+
+        <div id="yearHolidaysGrid" class="space-y-5"></div>
+      </div>
+    </section>
+
+    <!-- ==================== DATABASE VIEW ==================== -->
+    <section id="view-database" class="view-panel space-y-6">
+      <div class="space-y-2">
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold">Jewish Worldview Database</h2>
+        <p class="text-sm max-w-2xl" style="color: var(--ink-muted);">
+          A living library linking Jewish history, holidays, culture, Hebrew wisdom, and Kabbalistic mysticism—each entry written to illuminate how ancient teachings speak to everyday inner life.
+        </p>
+      </div>
+
+      <div class="card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col sm:flex-row gap-3 items-stretch sm:items-center">
+          <div class="relative flex-1">
+            <input
+              id="dbSearchInput"
+              type="search"
+              placeholder="Search concepts, holidays, mysticism, Hebrew words (e.g., Tzimtzum, Shabbat, Tevet)..."
+              class="w-full rounded-xl pl-10 pr-4 py-2.5 text-sm border focus:outline-none focus:ring-2"
+              style="background-color: var(--surface-soft); border-color: var(--border); color: var(--ink);"
+            />
+            <span class="absolute left-3.5 top-2.5 text-sm opacity-60">⌕</span>
+          </div>
+          <span id="dbCountLabel" class="text-xs font-medium shrink-0 self-center" style="color: var(--ink-muted);">14 entries</span>
+        </div>
+        <div id="dbCategoryPills" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <div id="dbGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5"></div>
+    </section>
+
+    <!-- ==================== TREE OF LIFE VIEW ==================== -->
+    <section id="view-tree" class="view-panel space-y-6">
+      <div class="space-y-2">
+        <h2 class="font-serif-editorial text-3xl sm:text-4xl font-semibold">Etz Chaim &middot; The Tree of Life</h2>
+        <p class="text-sm max-w-2xl" style="color: var(--ink-muted);">
+          In Kabbalah, the ten <em>Sefirot</em> are the living channels through which infinite divine light flows into creation—and into our own human hearts. Click any glowing sphere below to reflect on its meaning.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-6 card p-4 sm:p-6">
+          <div class="relative w-full aspect-[4/3] rounded-2xl overflow-hidden border" style="border-color: var(--border);">
+            <img
+              src="./tree-of-life.jpg"
+              alt="Watercolor and gold-leaf Tree of Life illustration with pomegranates and olive branches"
+              class="absolute inset-0 w-full h-full object-cover object-center opacity-85"
+            />
+            <div class="absolute inset-0" style="background: rgba(15, 24, 42, 0.36);"></div>
+            <svg viewBox="0 0 100 100" preserveAspectRatio="none" class="absolute inset-0 w-full h-full pointer-events-none" stroke="rgba(244, 210, 138, 0.65)" stroke-width="0.6">
+              <line x1="50" y1="10" x2="50" y2="90"/>
+              <line x1="25" y1="22" x2="25" y2="70"/>
+              <line x1="75" y1="22" x2="75" y2="70"/>
+              <line x1="25" y1="22" x2="75" y2="22"/>
+              <line x1="25" y1="42" x2="75" y2="42"/>
+              <line x1="25" y1="70" x2="75" y2="70"/>
+              <line x1="50" y1="10" x2="25" y2="22"/>
+              <line x1="50" y1="10" x2="75" y2="22"/>
+              <line x1="25" y1="22" x2="50" y2="54"/>
+              <line x1="75" y1="22" x2="50" y2="54"/>
+              <line x1="25" y1="42" x2="50" y2="54"/>
+              <line x1="75" y1="42" x2="50" y2="54"/>
+              <line x1="50" y1="54" x2="25" y2="70"/>
+              <line x1="50" y1="54" x2="75" y2="70"/>
+              <line x1="25" y1="70" x2="50" y2="80"/>
+              <line x1="75" y1="70" x2="50" y2="80"/>
+              <line x1="50" y1="80" x2="50" y2="90"/>
+            </svg>
+            <div id="sefirotNodesLayer" class="absolute inset-0"></div>
+          </div>
+          <div class="mt-4 flex flex-wrap items-center justify-center gap-4 text-xs" style="color: var(--ink-muted);">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background-color: #7A2E3A;"></span> Pillar of Severity (Left)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background-color: #D4A148;"></span> Pillar of Balance (Center)</span>
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full" style="background-color: #2B5B84;"></span> Pillar of Mercy (Right)</span>
+          </div>
+        </div>
+
+        <aside id="sefDetailPanel" class="lg:col-span-6 card p-6 sm:p-7 space-y-5"></aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Database Reading Modal -->
+  <div id="entryModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(15, 22, 36, 0.62); backdrop-filter: blur(4px);">
+    <div class="card w-full max-w-2xl max-h-[88vh] overflow-y-auto p-6 sm:p-8 space-y-5 relative">
+      <button id="closeModalBtn" type="button" aria-label="Close modal" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border text-lg transition" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">
+        &times;
+      </button>
+      <div id="entryModalContent" class="space-y-5 pr-4"></div>
+    </div>
+  </div>
+
+  <!-- Sync & Backup Modal -->
+  <div id="syncModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4" style="background-color: rgba(15, 22, 36, 0.62); backdrop-filter: blur(4px);">
+    <div class="card w-full max-w-lg max-h-[88vh] overflow-y-auto p-6 sm:p-7 space-y-5 relative">
+      <button id="closeSyncModalBtn" type="button" aria-label="Close backup settings" class="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center border text-lg transition" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">
+        &times;
+      </button>
+
+      <div class="space-y-1 pr-6">
+        <h3 class="font-serif-editorial text-3xl font-semibold">Sync &amp; Safe Backup</h3>
+        <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">Keep every reflection safe across devices—even if you ever upgrade your phone.</p>
+      </div>
+
+      <!-- On-device Storage Health -->
+      <div class="card-soft p-4 flex items-center justify-between gap-3">
+        <div class="space-y-0.5">
+          <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--sage);">On-Device Storage</div>
+          <div id="storageHealthText" class="text-xs" style="color: var(--ink-muted);">Checking IndexedDB status...</div>
+        </div>
+        <span id="storageHealthBadge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold" style="background-color: var(--sage-soft); color: var(--sage);">Active</span>
+      </div>
+
+      <!-- Optional Google Doc Auto-Append -->
+      <div class="space-y-2.5 pt-1 border-t" style="border-color: var(--border);">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">Optional: Auto-Save to Google Docs</div>
+        <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">
+          Paste your private Google Apps Script Web App URL (ends in <code>/exec</code>) to automatically append each new check-in to your Google Doc. It stays stored only on this phone.
+        </p>
+        <input
+          id="docSyncUrlInput"
+          type="url"
+          placeholder="https://script.google.com/macros/s/.../exec"
+          class="w-full rounded-xl px-3.5 py-2 text-xs border focus:outline-none focus:ring-2"
+          style="background-color: var(--surface-soft); border-color: var(--border); color: var(--ink);"
+        />
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label class="flex items-center gap-2 text-xs cursor-pointer" style="color: var(--ink);">
+            <input id="docSyncToggle" type="checkbox" class="rounded accent-[#1E3A5F]" />
+            Auto-append when I save a check-in
+          </label>
+          <button id="saveSyncSettingsBtn" type="button" class="btn-primary px-4 py-1.5 rounded-full text-xs font-semibold">
+            Save Sync URL
+          </button>
+        </div>
+      </div>
+
+      <!-- Share / Export / Restore -->
+      <div class="space-y-2.5 pt-3 border-t" style="border-color: var(--border);">
+        <div class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">Manual Backups &amp; Restore</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <button id="exportTxtBtn" type="button" class="px-4 py-2.5 rounded-xl border text-xs font-medium text-center transition hover:opacity-85" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">
+            Share / Download Journal (.txt)
+          </button>
+          <button id="exportJsonBtn" type="button" class="px-4 py-2.5 rounded-xl border text-xs font-medium text-center transition hover:opacity-85" style="border-color: var(--border); background-color: var(--surface-soft); color: var(--ink);">
+            Full Backup (.json)
+          </button>
+        </div>
+        <label class="block w-full px-4 py-2 rounded-xl border border-dashed text-xs text-center cursor-pointer transition hover:opacity-85" style="border-color: var(--gold); color: var(--ink-muted);">
+          Restore from a .json Backup File
+          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full text-sm font-medium shadow-xl transition-all duration-300 opacity-0 pointer-events-none" style="background-color: var(--primary); color: #FFFFFF;">
+    Saved
+  </div>
+
+  <script>
+    // ---------- INDEXEDDB + LOCALSTORAGE FALLBACK ----------
+    const DB_NAME = 'OrOlamDB';
+    const DB_STORE = 'kv';
+    let idbInstance = null;
+    let usingIdb = false;
+
+    function openOrOlamDB() {
+      return new Promise((resolve) => {
+        if (!('indexedDB' in window)) { resolve(null); return; }
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = (e) => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) {
+              db.createObjectStore(DB_STORE);
+            }
+          };
+          req.onsuccess = (e) => { usingIdb = true; resolve(e.target.result); };
+          req.onerror = () => resolve(null);
+        } catch (err) {
+          resolve(null);
+        }
+      });
+    }
+
+    function idbGet(key) {
+      return new Promise((resolve) => {
+        if (!idbInstance) { resolve(undefined); return; }
+        try {
+          const tx = idbInstance.transaction(DB_STORE, 'readonly');
+          const req = tx.objectStore(DB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(undefined);
+        } catch (err) {
+          resolve(undefined);
+        }
+      });
+    }
+
+    function idbSet(key, value) {
+      if (!idbInstance) return;
+      try {
+        const tx = idbInstance.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).put(value, key);
+      } catch (err) {}
+    }
+
+    function safeLoadLS(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSave(key, value) {
+      try { localStorage.setItem(key, JSON.stringify(value)); } catch (e) {}
+      idbSet(key, value);
+    }
+
+    async function loadPersisted(key, fallback) {
+      const fromIdb = await idbGet(key);
+      if (fromIdb !== undefined) return fromIdb;
+      return safeLoadLS(key, fallback);
+    }
+
+    async function updateStorageHealthUI() {
+      const txt = document.getElementById('storageHealthText');
+      const badge = document.getElementById('storageHealthBadge');
+      const mini = document.getElementById('storageMiniStatus');
+      let persistent = false;
+      if (navigator.storage && navigator.storage.persist) {
+        try {
+          persistent = await navigator.storage.persisted();
+          if (!persistent) persistent = await navigator.storage.persist();
+        } catch (e) {}
+      }
+      if (usingIdb) {
+        txt.textContent = persistent
+          ? 'IndexedDB active · Persistent storage granted by browser'
+          : 'IndexedDB active · Local backup recommended periodically';
+        badge.textContent = persistent ? 'Protected' : 'IndexedDB';
+        mini.textContent = persistent ? 'Saved in protected device storage' : 'Saved privately in IndexedDB';
+      } else {
+        txt.textContent = 'Using standard browser storage — back up periodically';
+        badge.textContent = 'Local';
+        mini.textContent = 'Saved privately on this device';
+      }
+    }
+
+    // ---------- GROUNDED DATA ----------
+    const SEFIROT = [
+      { id: 'keter', name: 'Keter', hebrew: 'כֶּתֶר', meaning: 'Crown', pillar: 'Balance', color: '#D4A148', x: 50, y: 10, summary: 'The quiet threshold where infinite potential becomes willing purpose.', experience: 'Openness, wonder, surrender to what is larger than our plans, and pure presence before words begin.', imbalance: 'Feeling unmoored or disconnected from everyday grounded action.', prompt: 'What quiet willingness is waking up in me right now, even before I know all the steps?' },
+      { id: 'chochmah', name: 'Chochmah', hebrew: 'חָכְמָה', meaning: 'Wisdom', pillar: 'Mercy', color: '#2B5B84', x: 75, y: 22, summary: 'The sudden flash of intuitive insight—a living spark of seeing freshly.', experience: 'Beginner’s mind, creativity, curiosity, and humble openness to learning.', imbalance: 'Restless chasing of new ideas without pausing to digest or apply them.', prompt: 'What small truth or spark of insight caught my attention recently that deserves stillness?' },
+      { id: 'binah', name: 'Binah', hebrew: 'בִּינָה', meaning: 'Understanding', pillar: 'Severity', color: '#7A2E3A', x: 25, y: 22, summary: 'The warm womb of contemplation that shapes raw insight into lived clarity.', experience: 'Patience, discernment, deep listening, and understanding the layers behind a feeling.', imbalance: 'Overthinking, worry, or retreating into analysis instead of warmth.', prompt: 'Where can I give a complex situation a little more patience and compassionate understanding?' },
+      { id: 'chesed', name: 'Chesed', hebrew: 'חֶסֶד', meaning: 'Loving-Kindness', pillar: 'Mercy', color: '#2B5B84', x: 75, y: 42, summary: 'Generous, overflowing love that expands to meet another with grace.', experience: 'Warmth, hospitality, forgiveness, encouragement, and giving without keeping score.', imbalance: 'Over-giving until depleted or struggling to say a loving no.', prompt: 'How might I offer one gentle, unhurried act of kindness today—to someone else or to myself?' },
+      { id: 'gevurah', name: 'Gevurah', hebrew: 'גְּבוּרָה', meaning: 'Strength & Boundaries', pillar: 'Severity', color: '#7A2E3A', x: 25, y: 42, summary: 'Sacred restraint, clarity, and the courage to shape love with healthy boundaries.', experience: 'Integrity, focus, protecting what is precious, and letting go of what drains the spirit.', imbalance: 'Harsh self-criticism, rigidity, or closing the heart out of fear.', prompt: 'What boundary or quiet simplification would help protect my peace today?' },
+      { id: 'tiferet', name: 'Tiferet', hebrew: 'תִּפְאֶרֶת', meaning: 'Beauty & Harmony', pillar: 'Balance', color: '#D4A148', x: 50, y: 54, summary: 'The compassionate heart center where loving-kindness and truth meet in beauty.', experience: 'Emotional balance, empathy, authenticity, and recognizing harmony inside imperfection.', imbalance: 'Trying to please everyone at the expense of your honest voice.', prompt: 'Where do kindness and honesty meet in my life today?' },
+      { id: 'netzach', name: 'Netzach', hebrew: 'נֶצַח', meaning: 'Endurance', pillar: 'Mercy', color: '#2B5B84', x: 75, y: 70, summary: 'Steady, hopeful persistence—the quiet rhythm that keeps going through winter.', experience: 'Resilience, devotion, creative momentum, and trusting slow growth.', imbalance: 'Pushing past exhaustion or forcing outcomes before their season.', prompt: 'What good thing in my life is worth staying quietly devoted to, even when progress feels slow?' },
+      { id: 'hod', name: 'Hod', hebrew: 'הוֹד', meaning: 'Gratitude & Humility', pillar: 'Severity', color: '#7A2E3A', x: 25, y: 70, summary: 'Luminous gratitude that notices and honors gifts already present.', experience: 'Appreciation, receptivity, graceful apology, and awe for small details.', imbalance: 'Shrinking yourself too small or waiting for perfection before giving thanks.', prompt: 'What ordinary detail of today carries a quiet gift if I pause to thank it?' },
+      { id: 'yesod', name: 'Yesod', hebrew: 'יְסוֹד', meaning: 'Foundation & Connection', pillar: 'Balance', color: '#D4A148', x: 50, y: 80, summary: 'The living bridge of trust and intimacy connecting inner truth with real relationships.', experience: 'Faithfulness, showing up, meaningful conversation, and emotional honesty.', imbalance: 'Withholding connection out of caution or forgetting to tend key bonds.', prompt: 'Who in my circle would feel warmed by a genuine message, call, or blessing today?' },
+      { id: 'malchut', name: 'Malchut', hebrew: 'מַלְכוּת', meaning: 'Grounded Presence', pillar: 'Balance', color: '#D4A148', x: 50, y: 91, summary: 'Shechinah dwelling on earth—bringing sacredness into body, home, and daily craft.', experience: 'Dignity, stillness, sensory gratitude, and making your home a quiet sanctuary.', imbalance: 'Feeling small or forgetting that ordinary moments carry holiness.', prompt: 'How can I honor the sacred right here in my body, my home, or my next simple task?' }
+    ];
+
+    // Weekly Torah Portions (5787 cycle, Dec 2026 – Feb 2027)
+    const PARASHOT = [
+      {
+        id: 'vayechi', name: 'Vayechi', hebrew: 'וַיְחִי', current: true,
+        shabbatDate: 'December 26, 2026', hebrewDate: '16 Tevet 5787',
+        torahRef: 'Genesis 47:28–50:26', haftarahRef: '1 Kings 2:1–12',
+        meaning: '“And He Lived”',
+        sefirahId: 'yesod',
+        story: 'As Jacob approaches the end of his life in Egypt, he gathers his children and blesses his grandsons Ephraim and Menashe—creating the very blessing Jewish parents still speak over children on Friday nights. Before closing Genesis, Joseph reassures his brothers with deep forgiveness and promises his family will one day carry hope forward.',
+        mystical: 'Why is a portion about Jacob’s final chapter named “And He Lived”? In the Zohar and Hasidic thought, Jacob never truly disappears—his inner light lives on inside every family bond, every forgiveness offered, and every child blessed with gentleness.',
+        life: {
+          family: 'Who in your family—younger or older—might quietly need to hear your blessing or gratitude out loud this week?',
+          peace: 'Like Joseph forgiving his brothers, is there one old hurt you can soften—even a millimeter—to breathe easier?',
+          holiness: 'Notice the ordinary traditions in your home (a recipe, a Friday candle, a story) that quietly stitch generations together.'
+        },
+        prompt: 'If I were offering a simple blessing over my family or my future self right now, what words would rise up first?'
+      },
+      {
+        id: 'shemot', name: 'Shemot', hebrew: 'שְׁמוֹת', current: false,
+        shabbatDate: 'January 2, 2027', hebrewDate: '23 Tevet 5787',
+        torahRef: 'Exodus 1:1–6:1', haftarahRef: 'Isaiah 27:6–28:13; 29:22–23',
+        meaning: '“Names”',
+        sefirahId: 'gevurah',
+        story: 'Exodus opens with brave women—Shifra, Puah, Yocheved, Miriam, and Pharaoh’s daughter—who quietly defy cruelty to protect a baby. Years later, Moses encounters a burning bush that burns without turning to ash and hears God’s mysterious name: “I Will Be Who I Will Be.”',
+        mystical: 'In Kabbalah, the burning bush is a mirror of the resilient soul: you can move through intense seasons without being consumed. Notice also that redemption begins with *names*—when we feel seen by name, hope reawakens.',
+        life: {
+          family: 'Honor someone in your life simply by really seeing their true name, effort, and hidden courage.',
+          peace: 'Where are you feeling stretched thin yet discovering quiet inner endurance that refuses to burn out?',
+          holiness: 'Remember the midwives: small, courageous acts of decency inside ordinary rooms can change history.'
+        },
+        prompt: 'What part of my story feels like a burning bush—intense, yet quietly carrying a light I almost missed?'
+      },
+      {
+        id: 'vaeira', name: 'Va’eira', hebrew: 'וָאֵרָא', current: false,
+        shabbatDate: 'January 9, 2027', hebrewDate: '1 Shevat 5787 (Rosh Chodesh)',
+        torahRef: 'Exodus 6:2–9:35', haftarahRef: 'Ezekiel 28:25–29:21',
+        meaning: '“And I Appeared”',
+        sefirahId: 'netzach',
+        story: 'God promises liberation in four unfolding steps—bringing out, freeing, redeeming, and gathering close—which become the four cups of wine at Passover. Yet the people are initially too exhausted (“shortness of breath”) to even hear good news.',
+        mystical: 'The Hebrew word for Egypt is *Mitzrayim*, meaning “narrow places.” Mystics teach that Va’eira honors emotional realism: when someone is exhausted, they need gentle breathing room before they can believe in tomorrow.',
+        life: {
+          family: 'When someone you love feels discouraged, offer calm company before trying to fix or cheer them up.',
+          peace: 'Give yourself permission to move out of a “narrow place” one slow breath at a time—not all at once.',
+          holiness: 'Rosh Chodesh Shevat coincides with this Shabbat: whisper a quiet intention as the new lunar month begins.'
+        },
+        prompt: 'Where in my life am I feeling a little “narrow” or tired, and what tiny spaciousness would feel like fresh air?'
+      },
+      {
+        id: 'bo', name: 'Bo', hebrew: 'בֹּא', current: false,
+        shabbatDate: 'January 16, 2027', hebrewDate: '8 Shevat 5787',
+        torahRef: 'Exodus 10:1–13:16', haftarahRef: 'Jeremiah 46:13–28',
+        meaning: '“Come”',
+        sefirahId: 'hod',
+        story: 'As the final plagues bring darkness over Egypt, there is light in the homes of the Israelites. Before stepping out into freedom, they are given their very first communal commandment: sanctifying the waxing new moon—reclaiming time as their own.',
+        mystical: 'Notice the word is *Bo* (“Come in”), not *Lech* (“Go”). Hasidic masters explain that God invites Moses to walk *together* into hard conversations—we never face our deepest fears alone.',
+        life: {
+          family: 'Celebrate the small warmth and light inside your home even when the outer news feels cloudy.',
+          peace: 'What hard conversation becomes gentler if you remember you don’t have to carry it entirely alone?',
+          holiness: 'Notice the rhythm of the moon and seasons—you are allowed to have quieter and brighter cycles too.'
+        },
+        prompt: 'Where can I invite steadier companionship or inner light into a corner that has felt dark lately?'
+      },
+      {
+        id: 'beshalach', name: 'Beshalach', hebrew: 'בְּשַׁלַּח', current: false,
+        shabbatDate: 'January 23, 2027', hebrewDate: '15 Shevat 5787 (Tu B’Shevat · Shabbat Shirah)',
+        torahRef: 'Exodus 13:17–17:16', haftarahRef: 'Judges 4:4–5:31',
+        meaning: '“When He Sent Out”',
+        sefirahId: 'tiferet',
+        story: 'The Israelites stand between Pharaoh’s army and the Red Sea—then cross into freedom and burst into song (Shabbat Shirah), Miriam leading the women with timbrels. Soon after, manna falls fresh each morning in the desert.',
+        mystical: 'Falling on Tu B’Shevat, this Shabbat celebrates both song and hidden roots. Manna teaches radical daily trust: enough sweetness for *today*, without hoarding tomorrow’s worry.',
+        life: {
+          family: 'Put on a song that lifts your spirit—or sing along quietly in the kitchen to honor joy as a spiritual practice.',
+          peace: 'Practice “manna trust”: choose one worry about next month and gently set it down until tomorrow.',
+          holiness: 'Taste a fruit slowly for Tu B’Shevat, honoring the unseen sap rising beneath winter soil.'
+        },
+        prompt: 'What unexpected song, grace, or “daily manna” showed up for me this week when I looked closely?'
+      },
+      {
+        id: 'yitro', name: 'Yitro', hebrew: 'יִתְרוֹ', current: false,
+        shabbatDate: 'January 30, 2027', hebrewDate: '22 Shevat 5787',
+        torahRef: 'Exodus 18:1–20:23', haftarahRef: 'Isaiah 6:1–7:6; 9:5–6',
+        meaning: '“Jethro”',
+        sefirahId: 'binah',
+        story: 'Before the Ten Commandments are spoken at Sinai, Moses’ father-in-law Yitro arrives and gives loving, practical wisdom: “You cannot carry this alone—share the load!” Only after learning healthy boundaries does the community stand together at Sinai.',
+        mystical: 'The Talmud teaches that every soul stood at Sinai and heard the same eternal voice in its own unique frequency. Your spiritual questions and intuition are part of that chorus.',
+        life: {
+          family: 'Accept one offer of help gracefully this week instead of insisting on carrying everything yourself.',
+          peace: 'Listen to wise outside perspective—sometimes a caring voice sees a simpler path than our own worry.',
+          holiness: 'Honor your own quiet voice of wisdom; it is a real vessel for sacred truth.'
+        },
+        prompt: 'What weight am I carrying alone that would become lighter if I shared it or asked for support?'
+      },
+      {
+        id: 'mishpatim', name: 'Mishpatim', hebrew: 'מִשְׁפָּטִים', current: false,
+        shabbatDate: 'February 6, 2027', hebrewDate: '29 Shevat 5787',
+        torahRef: 'Exodus 21:1–24:18', haftarahRef: 'Jeremiah 34:8–22; 33:25–26',
+        meaning: '“Laws / Judgments”',
+        sefirahId: 'malchut',
+        story: 'Right after the thunder of Sinai comes a grounded handbook of everyday fairness, protecting strangers, returning lost objects, and guarding dignity. The people respond: “Na’aseh v’nishma”—“We will do, and we will understand.”',
+        mystical: 'Kabbalists love that sacred thunder immediately flows into practical kindness. True spirituality shows up in how gently we speak to a clerk, return what is lost, and keep our word.',
+        life: {
+          family: 'Keep one small promise cleanly today—it builds quiet, lasting trust.',
+          peace: 'When you feel stuck overthinking, take one small loving action first (“we will do”) and let clarity follow.',
+          holiness: 'Practice *chesed* in tiny transactions: patience in line, warmth on the phone, fairness in tone.'
+        },
+        prompt: 'Where can I let a simple act of kindness lead the way before I have everything figured out?'
+      },
+      {
+        id: 'terumah', name: 'Terumah', hebrew: 'תְּרוּמָה', current: false,
+        shabbatDate: 'February 13, 2027', hebrewDate: '6 Adar I 5787',
+        torahRef: 'Exodus 25:1–27:19', haftarahRef: '1 Kings 5:26–6:13',
+        meaning: '“Offering”',
+        sefirahId: 'chesed',
+        story: 'The people are invited to build a portable sanctuary (the Mishkan) in the desert from voluntary gifts of the heart. God promises: “Make for Me a sanctuary, and I will dwell *within them*.”',
+        mystical: 'Notice it doesn’t say “within *it*”—it says “within *them*.” The sacred dwelling place was never just gold and curtains; it is a warm, welcoming human heart.',
+        life: {
+          family: 'Create one cozy corner in your home where conversation, tea, or quiet reading feels genuinely peaceful.',
+          peace: 'Remember that generosity works best when it is given freely from a willing heart—not from guilt.',
+          holiness: 'Treat your own body and home today like a small, cherished sanctuary.'
+        },
+        prompt: 'What tiny shift would make my home or inner space feel a little more like a sanctuary today?'
+      }
+    ];
+
+    const MOODS = ['Grounded', 'Reflective', 'Grateful', 'Seeking Light', 'Tender', 'Hopeful'];
+    const REFLECTION_PROMPTS = [
+      'Where in your life right now is a quiet light asking for patience rather than urgency?',
+      'What story from Jewish history or family memory gives you steadiness during uncertain seasons?',
+      'If today were a single Hebrew blessing, what would it be blessing you to notice?',
+      'How can you carry a sliver of Shabbat rest into the middle of an ordinary weekday?',
+      'What old weight or worry are you ready to soften as the winter light slowly returns?'
+    ];
+
+    const CALENDAR_MONTHS = {
+      tevet: {
+        name: 'Tevet 5787', hebrewName: 'טֵבֵת תשפ״ז', range: 'December 11, 2026 – January 8, 2027',
+        startDayOfWeek: 5, totalDays: 29, gregStart: new Date(2026, 11, 11),
+        mysticalTheme: 'Tevet is the month of deepest winter stillness—the quiet pivot right after Chanukah where outer flames settle into inner resolve.',
+        events: {
+          1: { tags: ['rosh', 'holiday'], title: 'Rosh Chodesh Tevet & Chanukah', detail: '6th day of Chanukah (8 candles lit before Shabbat) and the new moon of Tevet.', mystical: 'Marking a new moon during Chanukah weaves together two cycles of renewal: lunar return and hidden light.' },
+          2: { tags: ['holiday', 'shabbat'], title: 'Chanukah (Final Day) & Parashat Miketz', detail: 'Eighth and final day of Chanukah; Torah reading Miketz (Joseph interpreting dreams).', mystical: 'Zot Chanukah teaches that the light we kindle stays with us even when the holiday concludes.' },
+          9: { tags: ['shabbat'], title: 'Parashat Vayigash', detail: 'Judah steps forward and Joseph reveals himself to his brothers.', mystical: 'A turning point of reconciliation—healing old wounds begins with courageous honesty.' },
+          10: { tags: ['holiday', 'history'], title: 'Asara B’Tevet (Fast of the 10th)', detail: 'Minor fast commemorating the beginning of the Babylonian siege of Jerusalem.', mystical: 'Traditionally a day of solemn memory and compassionate solidarity; even in brokenness, the seed of renewal waits.' },
+          11: {
+            tags: ['history'], isToday: true,
+            title: 'Purim Mezhibuzh & Austrian Expulsion Memory',
+            detail: 'Marks the local deliverance of Mezhibuzh Jewry (1648) celebrated as a minor Purim, alongside remembering the expulsion of Jews from Austria (1668).',
+            mystical: 'Holding grief and gratitude side by side is a signature of Jewish memory—honoring fragility while treasuring resilience.',
+            study: ['Chumash: Vayechi, 2nd portion (Genesis 48:10–48:16)', 'Psalms: Chapters 60–65', 'Tanya: Likutei Amarim, Chapter 8']
+          },
+          16: { tags: ['shabbat', 'history'], title: 'Parashat Vayechi & Salvation of Baghdad Jewry', detail: 'Torah reading Genesis 47:28–50:26; Haftarah 1 Kings 2:1–12. Also recalls the Salvation of Baghdad Jewry (1638).', mystical: 'Vayechi (“And he lived”) closes Genesis by blessing the next generation—reminding us that true legacy lives in love and continuity.' },
+          23: { tags: ['shabbat', 'rosh'], title: 'Shabbat Mevarekhim & Parashat Shemot', detail: 'Blessing the incoming month of Shevat; opening the Book of Exodus (Shemot).', mystical: 'Shemot teaches that naming things honestly—even in difficult places—is the first step toward liberation.' }
+        }
+      },
+      shevat: {
+        name: 'Shevat 5787', hebrewName: 'שְׁבָט תשפ״ז', range: 'January 9 – February 7, 2027',
+        startDayOfWeek: 6, totalDays: 30, gregStart: new Date(2027, 0, 9),
+        mysticalTheme: 'Shevat is the month of hidden sap rising beneath winter soil—Kabbalists celebrate the unseen life stirring long before the blossom appears.',
+        events: {
+          1: { tags: ['rosh', 'shabbat'], title: 'Rosh Chodesh Shevat & Parashat Va’eira', detail: 'New moon of Shevat; weekly Torah portion Va’eira.', mystical: 'Renewal begins beneath the surface, often before we can see outward proof.' },
+          8: { tags: ['shabbat'], title: 'Parashat Bo', detail: 'The final steps toward liberation and the commandment of the lunar calendar.', mystical: 'Freedom includes reclaiming our relationship with sacred time.' },
+          15: { tags: ['holiday', 'shabbat'], title: 'Tu B’Shevat & Shabbat Shirah (Beshalach)', detail: 'New Year of the Trees coinciding with the Sabbath of Song (crossing the Sea).', mystical: 'Kabbalists created the Tu B’Shevat seder—four cups of wine transitioning from white to deep red—to honor the four spiritual worlds.' },
+          22: { tags: ['shabbat'], title: 'Parashat Yitro', detail: 'Receiving the Ten Commandments at Mount Sinai.', mystical: 'At Sinai, every soul—past, present, and future—is said to have heard its own unique timbre of wisdom.' },
+          29: { tags: ['shabbat', 'rosh'], title: 'Shabbat Mevarekhim & Parashat Mishpatim', detail: 'Blessing the coming month of Adar I; laws of justice and kindness.', mystical: 'Mysticism and ethics belong together: sacred awe takes shape in how gently we treat the vulnerable.' },
+          30: { tags: ['rosh'], title: 'Rosh Chodesh Adar I (Day 1)', detail: 'First day of Rosh Chodesh ushering in the joyful leap-year month of Adar I.', mystical: 'A leap year adds an extra month of joy and spaciousness—inviting deeper laughter and trust.' }
+        }
+      },
+      adar1: {
+        name: 'Adar I 5787', hebrewName: 'אֲדָר א׳ תשפ״ז', range: 'February 8 – March 9, 2027',
+        startDayOfWeek: 1, totalDays: 30, gregStart: new Date(2027, 1, 8),
+        mysticalTheme: 'Because 5787 is a Jewish leap year, Adar I gifts an entire bonus month of quiet joy, humor, and spiritual preparation before Purim arrives in Adar II.',
+        events: {
+          1: { tags: ['rosh'], title: 'Rosh Chodesh Adar I (Day 2)', detail: 'Second day marking the start of Adar I.', mystical: 'When Adar enters, joy increases—not by denying sorrow, but by widening our capacity for hope.' },
+          6: { tags: ['shabbat'], title: 'Parashat Terumah', detail: 'Instructions for building the Mishkan (Tabernacle) from willing hearts.', mystical: '“Make for Me a sanctuary, and I will dwell within them”—the true dwelling place is inside the human heart.' },
+          13: { tags: ['shabbat'], title: 'Parashat Tetzaveh', detail: 'The priestly garments and the eternal flame (Ner Tamid).', mystical: 'Tetzaveh invites us to nurture the steady inner flame that does not wait for dramatic moods.' },
+          14: { tags: ['holiday'], title: 'Purim Katan (“Little Purim”)', detail: 'The 14th day of Adar I in a leap year—marked with extra gladness and omitting sad prayers.', mystical: 'A reminder that even in an “in-between” month, hidden miracles deserve a warm smile.' },
+          20: { tags: ['shabbat'], title: 'Parashat Ki Tisa', detail: 'The half-shekel census, the golden calf, and Moses’ second tablets.', mystical: 'Even after our deepest stumbles, forgiveness and second tablets are always possible.' },
+          27: { tags: ['shabbat', 'rosh'], title: 'Shabbat Mevarekhim, Sheqalim & Vayaqhel', detail: 'Special reading of Sheqalim alongside Vayaqhel; blessing the incoming month of Adar II.', mystical: 'Every person gives the exact same half-shekel—reminding us that community rests on equal sacred worth.' },
+          30: { tags: ['rosh'], title: 'Rosh Chodesh Adar II (Day 1)', detail: 'Transition into Adar II, leading toward full Purim.', mystical: 'Stepping closer to revelation hidden inside everyday disguise.' }
+        }
+      }
+    };
+
+
+    // Verified Multi-Year Jewish Holidays (Chabad.org, Hebcal, ModernTribe, USC ORSL)
+    const YEAR_HOLIDAYS = {
+      '5787': {
+        label: '5787 (2026–2027)',
+        note: '5787 is a Jewish Leap Year (13 months: Adar I & Adar II)',
+        holidays: [
+          { name: 'Rosh Hashanah', hebrew: 'רֹאשׁ הַשָּׁנָה', season: 'Autumn', cat: 'high', dates: 'Fri, Sep 11 – Sun, Sep 13, 2026', startISO: '2026-09-11', meaning: 'The Jewish New Year—two days of shofar, reflection, apples & honey, and spiritual renewal.' },
+          { name: 'Yom Kippur', hebrew: 'יוֹם כִּפּוּר', season: 'Autumn', cat: 'high', dates: 'Sun, Sep 20 – Mon, Sep 21, 2026', startISO: '2026-09-20', meaning: 'Day of Atonement—the holiest day of the year, devoted to forgiveness, fasting, and quiet turning.' },
+          { name: 'Sukkot', hebrew: 'סֻכּוֹת', season: 'Autumn', cat: 'major', dates: 'Fri, Sep 25 – Fri, Oct 2, 2026', startISO: '2026-09-25', meaning: 'Festival of Booths—dwelling under leafy skies to celebrate shelter, harvest, and radical trust.' },
+          { name: 'Shemini Atzeret & Simchat Torah', hebrew: 'שְׂמִחַת תּוֹרָה', season: 'Autumn', cat: 'major', dates: 'Fri, Oct 2 – Sun, Oct 4, 2026', startISO: '2026-10-02', meaning: 'Closing harvest assembly followed by dancing with Torah scrolls as the annual cycle begins again.' },
+          { name: 'Chanukah (Hanukkah)', hebrew: 'חֲנֻכָּה', season: 'Winter', cat: 'major', dates: 'Fri, Dec 4 – Sat, Dec 12, 2026', startISO: '2026-12-04', meaning: 'Eight-night Festival of Lights celebrating courage, rededication, and kindling light in dark times.', jumpMonth: 'tevet', jumpDay: 1 },
+          { name: 'Asara B’Tevet', hebrew: 'עֲשָׂרָה בְּטֵבֵת', season: 'Winter', cat: 'fast', dates: 'Sun, Dec 20, 2026', startISO: '2026-12-20', meaning: 'Minor dawn-to-nightfall fast recalling the ancient siege of Jerusalem.', jumpMonth: 'tevet', jumpDay: 10 },
+          { name: 'Tu B’Shevat', hebrew: 'ט״ו בִּשְׁבָט', season: 'Winter', cat: 'minor', dates: 'Fri, Jan 22 – Sat, Jan 23, 2027', startISO: '2027-01-22', meaning: 'New Year of the Trees—honoring hidden winter sap rising beneath the soil.', jumpMonth: 'shevat', jumpDay: 15 },
+          { name: 'Purim Katan', hebrew: 'פּוּרִים קָטָן', season: 'Winter', cat: 'minor', dates: 'Sun, Feb 21, 2027', startISO: '2027-02-21', meaning: '“Little Purim” in Adar I of a leap year—marked with gladness and lightened prayer.', jumpMonth: 'adar1', jumpDay: 14 },
+          { name: 'Purim', hebrew: 'פּוּרִים', season: 'Spring', cat: 'major', dates: 'Mon, Mar 22 – Tue, Mar 23, 2027', startISO: '2027-03-22', meaning: 'Joyful story of Esther, hidden miracles, giving gifts to neighbors, and turning sorrow into laughter.' },
+          { name: 'Passover (Pesach)', hebrew: 'פֶּסַח', season: 'Spring', cat: 'major', dates: 'Wed, Apr 21 – Thu, Apr 29, 2027', startISO: '2027-04-21', meaning: 'Eight-day Festival of Freedom (First Seder Wed evening, Apr 21) retelling liberation from Egypt.' },
+          { name: 'Yom HaShoah', hebrew: 'יוֹם הַשּׁוֹאָה', season: 'Spring', cat: 'fast', dates: 'Mon, May 3 – Tue, May 4, 2027', startISO: '2027-05-03', meaning: 'Holocaust Remembrance Day honoring the six million lives lost and Jewish courage.' },
+          { name: 'Yom HaZikaron & Yom HaAtzmaut', hebrew: 'יוֹם הָעַצְמָאוּת', season: 'Spring', cat: 'minor', dates: 'Mon, May 10 – Wed, May 12, 2027', startISO: '2027-05-10', meaning: 'Israel’s Memorial Day flowing into Independence Day.' },
+          { name: 'Lag BaOmer', hebrew: 'ל״ג בָּעוֹמֶר', season: 'Spring', cat: 'minor', dates: 'Mon, May 24 – Tue, May 25, 2027', startISO: '2027-05-24', meaning: 'Festive 33rd day of the Omer celebrating mystical light (Rabbi Shimon bar Yochai) and joy.' },
+          { name: 'Shavuot', hebrew: 'שָׁבוּעוֹת', season: 'Summer', cat: 'major', dates: 'Thu, Jun 10 – Sat, Jun 12, 2027', startISO: '2027-06-10', meaning: 'Festival of Weeks celebrating the receiving of Torah at Mount Sinai and first harvest fruits.' },
+          { name: '17th of Tammuz (Fast)', hebrew: 'י״ז בְּתַמּוּז', season: 'Summer', cat: 'fast', dates: 'Thu, Jul 22, 2027', startISO: '2027-07-22', meaning: 'Dawn-to-nightfall fast opening the three-week season of solemn reflection.' },
+          { name: 'Tisha B’Av', hebrew: 'תִּשְׁעָה בְּאָב', season: 'Summer', cat: 'fast', dates: 'Wed, Aug 11 – Thu, Aug 12, 2027', startISO: '2027-08-11', meaning: 'Full day of mourning and empathy recalling the destruction of the ancient Temples.' },
+          { name: 'Tu B’Av', hebrew: 'ט״ו בְּאָב', season: 'Summer', cat: 'minor', dates: 'Tue, Aug 17 – Wed, Aug 18, 2027', startISO: '2027-08-17', meaning: 'Minor summer holiday of love, reconciliation, and new beginnings.' }
+        ]
+      },
+      '5788': {
+        label: '5788 (2027–2028)',
+        note: '5788 is a regular 12-month Jewish year',
+        holidays: [
+          { name: 'Rosh Hashanah', hebrew: 'רֹאשׁ הַשָּׁנָה', season: 'Autumn', cat: 'high', dates: 'Fri, Oct 1 – Sun, Oct 3, 2027', startISO: '2027-10-01', meaning: 'Jewish New Year welcoming 5788 (first day falls on Shabbat; shofar heard Sunday).' },
+          { name: 'Yom Kippur', hebrew: 'יוֹם כִּפּוּר', season: 'Autumn', cat: 'high', dates: 'Sun, Oct 10 – Mon, Oct 11, 2027', startISO: '2027-10-10', meaning: 'Day of Atonement—25 hours of quiet fasting, forgiveness, and prayer.' },
+          { name: 'Sukkot', hebrew: 'סֻכּוֹת', season: 'Autumn', cat: 'major', dates: 'Fri, Oct 15 – Fri, Oct 22, 2027', startISO: '2027-10-15', meaning: 'Festival of Booths celebrating shelter, harvest, and joy.' },
+          { name: 'Shemini Atzeret & Simchat Torah', hebrew: 'שְׂמִחַת תּוֹרָה', season: 'Autumn', cat: 'major', dates: 'Fri, Oct 22 – Sun, Oct 24, 2027', startISO: '2027-10-22', meaning: 'Concluding harvest festival and joyous Torah scroll celebration.' },
+          { name: 'Chanukah (Hanukkah)', hebrew: 'חֲנֻכָּה', season: 'Winter', cat: 'major', dates: 'Fri, Dec 24, 2027 – Sat, Jan 1, 2028', startISO: '2027-12-24', meaning: 'Eight nights of light beginning on Friday evening, Dec 24.' },
+          { name: 'Asara B’Tevet', hebrew: 'עֲשָׂרָה בְּטֵבֵת', season: 'Winter', cat: 'fast', dates: 'Sun, Jan 9, 2028', startISO: '2028-01-09', meaning: 'Minor dawn-to-nightfall winter fast.' },
+          { name: 'Tu B’Shevat', hebrew: 'ט״ו בִּשְׁבָט', season: 'Winter', cat: 'minor', dates: 'Fri, Feb 11 – Sat, Feb 12, 2028', startISO: '2028-02-11', meaning: 'New Year of the Trees honoring winter renewal.' },
+          { name: 'Purim', hebrew: 'פּוּרִים', season: 'Spring', cat: 'major', dates: 'Sat, Mar 11 – Sun, Mar 12, 2028', startISO: '2028-03-11', meaning: 'Celebration of Esther, courage, and hidden miracles.' },
+          { name: 'Passover (Pesach)', hebrew: 'פֶּסַח', season: 'Spring', cat: 'major', dates: 'Mon, Apr 10 – Tue, Apr 18, 2028', startISO: '2028-04-10', meaning: 'Eight-day Festival of Freedom (First Seder Mon evening, Apr 10).' },
+          { name: 'Yom HaShoah', hebrew: 'יוֹם הַשּׁוֹאָה', season: 'Spring', cat: 'fast', dates: 'Sun, Apr 23 – Mon, Apr 24, 2028', startISO: '2028-04-23', meaning: 'Holocaust Remembrance Day.' },
+          { name: 'Lag BaOmer', hebrew: 'ל״ג בָּעוֹמֶר', season: 'Spring', cat: 'minor', dates: 'Sat, May 13 – Sun, May 14, 2028', startISO: '2028-05-13', meaning: '33rd day of the Omer celebrating mystical wisdom and bonfires.' },
+          { name: 'Shavuot', hebrew: 'שָׁבוּעוֹת', season: 'Summer', cat: 'major', dates: 'Tue, May 30 – Thu, Jun 1, 2028', startISO: '2028-05-30', meaning: 'Festival of Weeks celebrating the giving of Torah at Sinai.' },
+          { name: '17th of Tammuz (Fast)', hebrew: 'י״ז בְּתַמּוּז', season: 'Summer', cat: 'fast', dates: 'Tue, Jul 11, 2028', startISO: '2028-07-11', meaning: 'Minor summer fast opening the Three Weeks.' },
+          { name: 'Tisha B’Av', hebrew: 'תִּשְׁעָה בְּאָב', season: 'Summer', cat: 'fast', dates: 'Mon, Jul 31 – Tue, Aug 1, 2028', startISO: '2028-07-31', meaning: 'Solemn fast remembering the destruction of the ancient Temples.' },
+          { name: 'Tu B’Av', hebrew: 'ט״ו בְּאָב', season: 'Summer', cat: 'minor', dates: 'Sun, Aug 6 – Mon, Aug 7, 2028', startISO: '2028-08-06', meaning: 'Minor summer day of love and connection.' }
+        ]
+      },
+      '5789': {
+        label: '5789 (2028–2029)',
+        note: '5789 key major holiday dates looking ahead',
+        holidays: [
+          { name: 'Rosh Hashanah', hebrew: 'רֹאשׁ הַשָּׁנָה', season: 'Autumn', cat: 'high', dates: 'Wed, Sep 20 – Fri, Sep 22, 2028', startISO: '2028-09-20', meaning: 'Jewish New Year welcoming 5789.' },
+          { name: 'Yom Kippur', hebrew: 'יוֹם כִּפּוּר', season: 'Autumn', cat: 'high', dates: 'Fri, Sep 29 – Sat, Sep 30, 2028', startISO: '2028-09-29', meaning: 'Day of Atonement.' },
+          { name: 'Sukkot', hebrew: 'סֻכּוֹת', season: 'Autumn', cat: 'major', dates: 'Wed, Oct 4 – Wed, Oct 11, 2028', startISO: '2028-10-04', meaning: 'Festival of Booths.' },
+          { name: 'Shemini Atzeret & Simchat Torah', hebrew: 'שְׂמִחַת תּוֹרָה', season: 'Autumn', cat: 'major', dates: 'Wed, Oct 11 – Fri, Oct 13, 2028', startISO: '2028-10-11', meaning: 'Concluding harvest festival and Torah cycle renewal.' },
+          { name: 'Chanukah (Hanukkah)', hebrew: 'חֲנֻכָּה', season: 'Winter', cat: 'major', dates: 'Tue, Dec 12 – Wed, Dec 20, 2028', startISO: '2028-12-12', meaning: 'Eight-night Festival of Lights.' },
+          { name: 'Tu B’Shevat', hebrew: 'ט״ו בִּשְׁבָט', season: 'Winter', cat: 'minor', dates: 'Tue, Jan 30 – Wed, Jan 31, 2029', startISO: '2029-01-30', meaning: 'New Year of the Trees.' },
+          { name: 'Purim', hebrew: 'פּוּרִים', season: 'Spring', cat: 'major', dates: 'Wed, Feb 28 – Thu, Mar 1, 2029', startISO: '2029-02-28', meaning: 'Celebration of Esther and unexpected deliverance.' },
+          { name: 'Passover (Pesach)', hebrew: 'פֶּסַח', season: 'Spring', cat: 'major', dates: 'Fri, Mar 30 – Sat, Apr 7, 2029', startISO: '2029-03-30', meaning: 'Festival of Freedom.' },
+          { name: 'Yom HaShoah', hebrew: 'יוֹם הַשּׁוֹאָה', season: 'Spring', cat: 'fast', dates: 'Sun, Apr 29 – Mon, Apr 30, 2029', startISO: '2029-04-29', meaning: 'Holocaust Remembrance Day.' },
+          { name: 'Shavuot', hebrew: 'שָׁבוּעוֹת', season: 'Summer', cat: 'major', dates: 'Sat, May 19 – Mon, May 21, 2029', startISO: '2029-05-19', meaning: 'Festival of Weeks celebrating Sinai.' }
+        ]
+      }
+    };
+
+    const DATABASE_ENTRIES = [
+      { id: 'tzimtzum', title: 'Tzimtzum', hebrew: 'צִמְצוּם', category: 'Mysticism', tagline: 'Divine contraction that makes room for life and love.', summary: 'A foundational Lurianic Kabbalah teaching describing how the Infinite withdrew a breath of light to create space for a finite, free world.', mystical: 'Isaac Luria (the Arizal, 16th-century Safed) taught that before creation, infinite light filled everything. To allow relationship, wonder, and human choice to exist, God lovingly stepped back—creating an open clearing. In human life, we mirror Tzimtzum every time we listen quietly instead of filling every silence.', history: 'Emerged in the mystical circle of Safed in the Galilee after the 1492 Spanish expulsion, offering profound meaning to generations wrestling with exile and renewal.', practice: 'Today, pause mid-conversation and gently “step back” for two extra breaths to let another person’s voice have full room.' },
+      { id: 'tikkun-olam', title: 'Tikkun Olam', hebrew: 'תִּקּוּן עוֹלָם', category: 'Mysticism', tagline: 'Healing and repairing a fractured world by lifting hidden sparks.', summary: 'The call to partner with the Divine in mending brokenness through justice, compassion, and quiet daily integrity.', mystical: 'In Kabbalah, the vessels of creation could not hold the original flood of light and shattered, scattering sparks (nitzotzot) into ordinary matter. Every honest deed, kind word, and comforting meal frees a spark and gently stitches the cosmos closer together.', history: 'Originated in Rabbinic law (Mishnah Gittin) referring to fair social policies, later deepened by Kabbalah into cosmic spiritual partnership and embraced widely in modern Jewish ethics.', practice: 'Do one quiet, unannounced act of mending today—tidying a shared space, forgiving a minor slight, or checking in on someone lonely.' },
+      { id: 'shechinah', title: 'Shechinah', hebrew: 'שְׁכִינָה', category: 'Mysticism', tagline: 'The indwelling, nurturing Divine Presence near the brokenhearted.', summary: 'A feminine Hebrew noun meaning “dwelling,” expressing God’s closeness—especially in home, sanctuary, empathy, and exile.', mystical: 'While transcendence evokes majesty beyond the stars, Shechinah evokes warmth right beside us. Jewish mystics envisioned Shabbat itself as the welcoming of the Shechinah as a radiant bride, and taught that wherever two people sit together in genuine kindness, She dwells there.', history: 'Coined in classical Rabbinic literature to describe the presence in the Tabernacle and Temple; later cherished as a central image in the Zohar and Hasidic poetry.', practice: 'Light a single candle or place a hand over your heart this evening, quietly welcoming presence into your room.' },
+      { id: 'ein-sof', title: 'Ein Sof', hebrew: 'אֵין סוֹף', category: 'Mysticism', tagline: '“Without End”—the boundless mystery beyond every concept.', summary: 'The Kabbalistic name for the infinite Divine essence that precedes all names, shapes, and human limits.', mystical: 'Ein Sof gently reminds us that no single story, label, or rigid image can ever contain the sacred. It invites intellectual humility and spacious awe—keeping our spiritual search open, alive, and tender.', history: 'First used widely by medieval Kabbalists in 12th–13th century Provence and Spain to bridge mystical experience with philosophical reverence.', practice: 'Step outside for one minute and look at the open sky without naming or judging anything—just resting in vastness.' },
+      { id: 'hitbodedut', title: 'Hitbodedut', hebrew: 'הִתְבּוֹדְדוּת', category: 'Mysticism', tagline: 'Honest, unscripted conversation with the Divine in solitude.', summary: 'A beloved contemplative practice of stepping away to speak aloud—in your own everyday words—about joy, fear, gratitude, and hope.', mystical: 'Rebbe Nachman of Breslov taught that formal liturgy opens great gates, yet speaking from a raw, honest heart in your mother tongue unlocks a uniquely intimate door. Tears, silence, and humor all belong.', history: 'Rooted in ancient meditative traditions and popularized by Rebbe Nachman (1772–1810) in Ukraine as an accessible path for every soul.', practice: 'Try three minutes during a walk or quiet coffee speaking plainly to God or life about one thing you are actually carrying today.' },
+      { id: 'shabbat', title: 'Shabbat', hebrew: 'שַׁבָּת', category: 'Culture & Ritual', tagline: 'A weekly sanctuary in time—rest as spiritual homecoming.', summary: 'The seventh day of rest, candle-lighting, song, shared meals, and stepping away from striving to remember that we are enough.', mystical: 'Abraham Joshua Heschel called Shabbat a “palace in time.” Mystics teach we receive a neshamah yeteirah—an expanded, extra soul—on Friday evening that softens hurry and widens our capacity for sweetness.', history: 'One of Judaism’s oldest and most enduring contributions to world civilization, weaving family rhythm, hospitality, and liberation from constant labor across millennia.', practice: 'Even if you don’t observe every rule, choose one small boundary Friday evening—lighting two candles or silencing your phone for an hour.' },
+      { id: 'tu-bshevat', title: 'Tu B’Shevat', hebrew: 'ט״ו בִּשְׁבָט', category: 'Holidays', tagline: 'The New Year of the Trees—honoring unseen winter growth.', summary: 'Celebrated on the 15th of Shevat (January 23, 2027), marking the moment winter sap begins to rise quietly inside the orchards.', mystical: 'Sixteenth-century Kabbalists in Safed created a mystical Tu B’Shevat seder using four cups of wine (white moving to red) and fruits with shells, pits, and pure edibility to mirror layers of the soul and the Four Worlds.', history: 'Originally a Talmudic fiscal marker for agricultural tithes, transformed by mystics into a celebration of spiritual ecology and by modern communities into tree-planting and earth care.', practice: 'Eat a fruit you haven’t tasted in a while slowly, noticing its texture, aroma, and the long hidden season that made it possible.' },
+      { id: 'tevet-month', title: 'The Month of Tevet', hebrew: 'חֹדֶשׁ טֵבֵת', category: 'Holidays', tagline: 'Winter stillness, honest reflection, and inner warmth.', summary: 'The tenth month from Nisan (occurring December 2026–January 2027), bridging Chanukah’s closing glow with the solemn memory of Asara B’Tevet.', mystical: 'In Sefer Yetzirah, Tevet is linked with the Hebrew letter Ayin (eye)—inviting clear, compassionate seeing when outer surfaces look bare and dormant.', history: 'Contains the last days of Chanukah (1–2 Tevet) and the Fast of the 10th of Tevet recalling the ancient siege of Jerusalem, as well as diverse local community stories of survival.', practice: 'Notice one place where winter quietness is actually protecting something good beneath the surface.' },
+      { id: 'rosh-chodesh', title: 'Rosh Chodesh', hebrew: 'רֹאשׁ חֹדֶשׁ', category: 'Holidays', tagline: 'The monthly celebration of the waxing new moon.', summary: 'Marking the first slender sliver of the lunar cycle each month with added gratitude, Hallel, and special communal warmth.', mystical: 'Traditionally cherished especially as a women’s spiritual holiday! Because the moon disappears and faithfully returns, Jewish mysticism links it to resilience, cyclical wisdom, and quiet renewal.', history: 'One of the earliest biblical rhythms (even predating the Exodus), anchoring Jewish holidays to both lunar renewal and seasonal solar harvests.', practice: 'Look up on the evening of the new moon (next: Rosh Chodesh Shevat, Jan 9, 2027) and name one intention you want to grow alongside it.' },
+      { id: 'havdalah', title: 'Havdalah', hebrew: 'הַבְדָּלָה', category: 'Culture & Ritual', tagline: 'Blessing the tender threshold between Shabbat and the week.', summary: 'A multisensory Saturday-night ceremony using wine, fragrant spices (besamim), and a braided candle to carry Shabbat sweetness onward.', mystical: 'Why smell sweet spices as Shabbat ends? Because mystics say the extra Shabbat soul takes its gentle leave, and the fragrance comforts the heart—reminding us that holiness lingers in memory as we re-enter work.', history: 'Practiced across Jewish homes and synagogues for over two thousand years, weaving together sight, scent, taste, and song at dusk.', practice: 'Keep a tiny jar of cloves or cinnamon near your desk; when a transition feels abrupt, inhale gently and bless the shift.' },
+      { id: 'mezuzah', title: 'Mezuzah', hebrew: 'מְזוּזָה', category: 'Culture & Ritual', tagline: 'A tiny scroll of love and belonging mounted at the doorway.', summary: 'A hand-inked parchment containing the Shema affixed slightly slanted on the doorpost of Jewish homes.', mystical: 'Why is the mezuzah placed at an angle? A famous compromise between two medieval rabbis—horizontal vs. vertical—turning disagreement itself into harmony! Touching it reminds us to step across thresholds with awareness.', history: 'Fulfilling the biblical verse in Deuteronomy, mezuzot have marked Jewish thresholds across continents for millennia as living signs of hospitality and covenant.', practice: 'When walking through your front door today, pause one beat to honor the sanctuary you are entering or leaving.' },
+      { id: 'hachnasat-orchim', title: 'Hachnasat Orchim', hebrew: 'הַכְנָסַת אוֹרְחִים', category: 'Hebrew Wisdom', tagline: 'Welcoming guests as sacred presence.', summary: 'The cherished virtue of hospitality—opening one’s table, heart, and time so a guest feels truly seen.', mystical: 'The Talmud remarks that welcoming guests is even greater than greeting the Divine Presence itself—because Abraham gently paused his own encounter with God to run toward three dusty travelers.', history: 'Shaped Jewish community life across diaspora journeys, ensuring travelers, students, and neighbors always had a warm seat at the Shabbat table.', practice: 'Offer someone in your day unhurried warmth—even if it is simply giving them your full, undivided attention.' },
+      { id: 'purim-mezhibuzh', title: 'Local Purims & Community Memory', hebrew: 'פּוּרִים שֵׁנִי', category: 'History', tagline: 'How towns across Jewish history celebrated their own rescues.', summary: 'Throughout the centuries, communities from Mezhibuzh (11 Tevet, 1648) to Baghdad (16 Tevet, 1638) marked unexpected deliverances with annual “local Purims.”', mystical: 'Instead of treating miracles as belonging only to ancient Bible stories, Jewish memory keeps recognizing unexpected grace in real towns, real tailors, and real neighbors.', history: 'Dozens of historic communities across Europe, North Africa, and the Middle East kept local scrolls and songs remembering moments when courage and solidarity saved lives.', practice: 'Write down one small family story of resilience or unexpected help you never want forgotten.' },
+      { id: 'chachmah-binah-daat', title: 'Chochmah, Binah & Da’at (ChaBaD)', hebrew: 'חָכְמָה · בִּינָה · דַּעַת', category: 'Hebrew Wisdom', tagline: 'Moving from flash of insight, to understanding, to lived knowing.', summary: 'The three intellectual faculties of the soul: receiving a spark (Chochmah), exploring its meaning (Binah), and internalizing it into heart and action (Da’at).', mystical: 'Da’at is the Hebrew word for deep, relational knowing—the bridge that brings an idea down from the head so it genuinely softens and shapes the heart.', history: 'Central to classical Kabbalah and the intellectual-mystical synthesis taught by the Alter Rebbe in Tanya (first published 1796).', practice: 'When a teaching inspires you, ask: “What is one tiny way I can let this move from my mind into my hands today?”' }
+    ];
+
+    const DB_CATEGORIES = ['All', 'Mysticism', 'Holidays', 'Culture & Ritual', 'History', 'Hebrew Wisdom', 'My Treasury'];
+
+    // ---------- APP STATE ----------
+    let state = {
+      view: 'today',
+      theme: 'parchment',
+      fontLarge: false,
+      calMode: 'month',
+      selectedYear: '5787',
+      yearFilter: 'all',
+      yearSearch: '',
+      selectedMonth: 'tevet',
+      selectedDayNum: 11,
+      calFilter: 'all',
+      dbCategory: 'All',
+      dbSearch: '',
+      selectedSefirahId: 'tiferet',
+      selectedParashaId: 'vayechi',
+      checkInSefirahId: 'tiferet',
+      selectedMood: 'Reflective',
+      promptIndex: 0,
+      reflections: [],
+      bookmarks: [],
+      docSyncUrl: '',
+      docSyncEnabled: false,
+      activeContextDate: { monthKey: 'tevet', dayNum: 11 },
+      activeContextParasha: 'Parashat Vayechi'
+    };
+
+    // ---------- UI HELPERS ----------
+    let toastTimer = null;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove('opacity-0', 'pointer-events-none');
+      el.classList.add('opacity-100');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        el.classList.remove('opacity-100');
+        el.classList.add('opacity-0', 'pointer-events-none');
+      }, 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    }
+
+    function applyComfortSettings() {
+      if (state.theme === 'twilight') {
+        document.body.classList.add('theme-twilight');
+        document.getElementById('themeIcon').textContent = '☀';
+        document.getElementById('themeLabel').textContent = 'Parchment';
+      } else {
+        document.body.classList.remove('theme-twilight');
+        document.getElementById('themeIcon').textContent = '☾';
+        document.getElementById('themeLabel').textContent = 'Twilight';
+      }
+      document.documentElement.classList.toggle('font-large', !!state.fontLarge);
+      document.getElementById('fontSizeBtn').textContent = state.fontLarge ? 'A−' : 'A+';
+    }
+
+    function switchView(viewName) {
+      state.view = viewName;
+      document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('view-' + viewName);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('[data-view]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === viewName);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formatGregDate(monthObj, dayNum) {
+      const d = new Date(monthObj.gregStart.getTime());
+      d.setDate(d.getDate() + (dayNum - 1));
+      return d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+    }
+
+    function formatShortGreg(monthObj, dayNum) {
+      const d = new Date(monthObj.gregStart.getTime());
+      d.setDate(d.getDate() + (dayNum - 1));
+      return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    }
+
+    // ---------- RENDER TODAY VIEW ----------
+    function renderTodayContext() {
+      const { monthKey, dayNum } = state.activeContextDate;
+      const monthObj = CALENDAR_MONTHS[monthKey];
+      const ev = monthObj.events[dayNum] || null;
+      const isActualToday = (monthKey === 'tevet' && dayNum === 11);
+
+      document.getElementById('todayBadge').textContent = isActualToday ? 'Today in the Jewish World' : 'Viewing Selected Day';
+      document.getElementById('returnTodayBtn').classList.toggle('hidden', isActualToday);
+
+      document.getElementById('heroHebrewDate').textContent = `${dayNum} ${monthObj.name.split(' ')[0]} 5787`;
+      document.getElementById('heroHebrewScript').textContent = isActualToday ? 'י״א בְּטֵבֵת תשפ״ז' : monthObj.hebrewName;
+      document.getElementById('heroGregorianSubtitle').textContent = `${formatGregDate(monthObj, dayNum)} · ${ev && ev.title ? ev.title : 'Ordinary Sacred Day'}`;
+
+      if (ev && ev.mystical) {
+        document.getElementById('heroDailyBlessing').textContent = `“${ev.mystical}”`;
+        document.getElementById('todayMysticalTitle').textContent = isActualToday ? 'Hidden Light in Deep Winter' : ev.title;
+        document.getElementById('todayMysticalBody').textContent = isActualToday
+          ? 'Tevet arrives right as Chanukah’s outer flames settle and the nights reach their longest stillness. In Kabbalistic tradition, this is the season when light turns inward—inviting quiet steadiness, healing old fractures, and noticing the spark hidden inside ordinary days.'
+          : monthObj.mysticalTheme;
+      } else {
+        document.getElementById('heroDailyBlessing').textContent = `“${monthObj.mysticalTheme}”`;
+        document.getElementById('todayMysticalTitle').textContent = `The Spirit of ${monthObj.name.split(' ')[0]}`;
+        document.getElementById('todayMysticalBody').textContent = monthObj.mysticalTheme;
+      }
+
+      const historyList = document.getElementById('todayHistoryList');
+      if (isActualToday) {
+        historyList.innerHTML = `
+          <li><strong style="color: var(--ink);">Purim Mezhibuzh (1648):</strong> Remembered locally as a minor Purim honoring the town’s unexpected deliverance during the Chmielnicki Uprising.</li>
+          <li><strong style="color: var(--ink);">Expulsion from Austria (1668):</strong> A solemn reminder of endurance and the precious gift of sanctuary and belonging.</li>
+        `;
+      } else if (ev) {
+        historyList.innerHTML = `<li><strong style="color: var(--ink);">${escapeHtml(ev.title)}:</strong> ${escapeHtml(ev.detail)}</li>`;
+      } else {
+        historyList.innerHTML = `<li>Every ordinary weekday in Jewish tradition carries quiet holiness—what we tend to with gratitude, patience, and kindness becomes part of living history.</li>`;
+      }
+      document.getElementById('todaySeasonLabel').textContent = `${monthObj.name} · Jewish Calendar`;
+
+      const studyList = document.getElementById('todayStudyList');
+      if (isActualToday && ev && ev.study) {
+        document.getElementById('todayParashaTitle').textContent = 'Parashat Vayechi';
+        document.getElementById('todayParashaRef').textContent = 'Genesis 47:28–50:26 · Haftarah: 1 Kings 2:1–12';
+        studyList.innerHTML = ev.study.map(s => `<div>• ${escapeHtml(s)}</div>`).join('');
+      } else {
+        document.getElementById('todayParashaTitle').textContent = ev && ev.tags && ev.tags.includes('shabbat') ? ev.title : 'Weekly Torah Rhythm';
+        document.getElementById('todayParashaRef').textContent = formatGregDate(monthObj, dayNum);
+        studyList.innerHTML = `<div>• Open the Parasha Guide to explore how this week’s story connects to daily life.</div>`;
+      }
+
+      const sef = SEFIROT.find(s => s.id === state.checkInSefirahId) || SEFIROT[5];
+      document.getElementById('todaySefirahHint').textContent = `Check-in focus: ${sef.name}`;
+    }
+
+    function renderCheckInControls() {
+      const sefGrid = document.getElementById('checkInSefirotGrid');
+      sefGrid.innerHTML = SEFIROT.map(s => `
+        <button type="button" data-checkin-sef="${s.id}" class="filter-pill ${state.checkInSefirahId === s.id ? 'active' : ''} px-3 py-1.5 rounded-full text-xs">
+          ${escapeHtml(s.name)} <span class="opacity-70">&middot; ${escapeHtml(s.meaning.split('&')[0].trim())}</span>
+        </button>
+      `).join('');
+
+      sefGrid.querySelectorAll('[data-checkin-sef]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.checkInSefirahId = btn.dataset.checkinSef;
+          const sef = SEFIROT.find(x => x.id === state.checkInSefirahId);
+          if (sef) {
+            document.getElementById('activePromptText').textContent = `“${sef.prompt}”`;
+            document.getElementById('todaySefirahHint').textContent = `Check-in focus: ${sef.name}`;
+          }
+          renderCheckInControls();
+        });
+      });
+
+      const moodPills = document.getElementById('moodPills');
+      moodPills.innerHTML = MOODS.map(m => `
+        <button type="button" data-mood="${m}" class="filter-pill ${state.selectedMood === m ? 'active' : ''} px-3 py-1.5 rounded-full text-xs">
+          ${escapeHtml(m)}
+        </button>
+      `).join('');
+      moodPills.querySelectorAll('[data-mood]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedMood = btn.dataset.mood;
+          renderCheckInControls();
+        });
+      });
+    }
+
+    function renderReflections() {
+      const list = document.getElementById('reflectionsList');
+      const count = state.reflections.length;
+      document.getElementById('streakBadge').textContent = `${count} reflection${count === 1 ? '' : 's'} saved`;
+
+      if (count === 0) {
+        list.innerHTML = `
+          <div class="text-center py-10 px-4 rounded-2xl border border-dashed" style="border-color: var(--border); color: var(--ink-muted);">
+            <div class="font-serif-editorial text-2xl mb-1" style="color: var(--ink);">A clean, quiet page</div>
+            <p class="text-xs leading-relaxed">Your first saved check-in will appear here. Write as little or as much as feels gentle today.</p>
+          </div>
+        `;
+        return;
+      }
+
+      list.innerHTML = state.reflections.map(entry => `
+        <div class="card-soft p-4 space-y-2 relative">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div class="text-xs font-semibold" style="color: var(--primary);">${escapeHtml(entry.hebrewDate)} &middot; ${escapeHtml(entry.mood)}</div>
+              <div class="text-[11px]" style="color: var(--ink-muted);">${escapeHtml(entry.sefirahName)} &middot; ${escapeHtml(entry.timestamp)}</div>
+            </div>
+            <button type="button" data-delete-reflection="${entry.id}" title="Remove reflection" class="text-xs px-2 py-0.5 rounded hover:opacity-70" style="color: var(--ink-muted);">
+              &times;
+            </button>
+          </div>
+          ${entry.gratitude ? `<div class="text-xs"><span class="font-semibold" style="color: var(--gold);">Gratitude:</span> ${escapeHtml(entry.gratitude)}</div>` : ''}
+          ${entry.note ? `<p class="text-sm leading-relaxed" style="color: var(--ink);">${escapeHtml(entry.note)}</p>` : ''}
+        </div>
+      `).join('');
+
+      list.querySelectorAll('[data-delete-reflection]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.reflections = state.reflections.filter(r => r.id !== btn.dataset.deleteReflection);
+          safeSave('or_olam_reflections', state.reflections);
+          renderReflections();
+          showToast('Reflection removed');
+        });
+      });
+    }
+
+    // ---------- RENDER PARASHA & LIFE VIEW ----------
+    function renderParashaView() {
+      const bar = document.getElementById('parashaSelectorBar');
+      bar.innerHTML = PARASHOT.map(p => `
+        <button type="button" data-parasha-id="${p.id}" class="filter-pill ${state.selectedParashaId === p.id ? 'active' : ''} px-4 py-2 rounded-full text-xs font-medium">
+          ${p.current ? '✦ ' : ''}${escapeHtml(p.name)} <span class="opacity-65 ml-1">${escapeHtml(p.hebrew)}</span>
+        </button>
+      `).join('');
+
+      bar.querySelectorAll('[data-parasha-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedParashaId = btn.dataset.parashaId;
+          renderParashaView();
+        });
+      });
+
+      const p = PARASHOT.find(x => x.id === state.selectedParashaId) || PARASHOT[0];
+      const sef = SEFIROT.find(s => s.id === p.sefirahId) || SEFIROT[5];
+
+      document.getElementById('parashaDetailCard').innerHTML = `
+        <div class="card p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4 border-b pb-5" style="border-color: var(--border);">
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background-color: var(--gold-soft); color: var(--gold);">
+                  ${p.current ? 'This Week’s Portion' : 'Upcoming Portion'}
+                </span>
+                <span class="text-xs" style="color: var(--ink-muted);">${escapeHtml(p.shabbatDate)} &middot; ${escapeHtml(p.hebrewDate)}</span>
+              </div>
+              <h3 class="font-serif-editorial text-4xl sm:text-5xl font-semibold">Parashat ${escapeHtml(p.name)} <span class="font-hebrew text-3xl font-normal ml-2" style="color: var(--gold);">${escapeHtml(p.hebrew)}</span></h3>
+              <p class="text-sm italic" style="color: var(--primary);">${escapeHtml(p.meaning)} &middot; Torah: ${escapeHtml(p.torahRef)} &middot; Haftarah: ${escapeHtml(p.haftarahRef)}</p>
+            </div>
+            <button id="reflectParashaBtn" type="button" class="btn-primary px-5 py-2.5 rounded-full text-sm font-semibold shrink-0">
+              Reflect on This Parasha
+            </button>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div class="space-y-2">
+              <h4 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--primary);">The Story in Plain English</h4>
+              <p class="text-sm leading-relaxed" style="color: var(--ink);">${escapeHtml(p.story)}</p>
+            </div>
+            <div class="card-soft p-5 space-y-2">
+              <h4 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">The Mystical &amp; Inner Teaching</h4>
+              <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(p.mystical)}</p>
+              <div class="text-xs font-medium pt-1" style="color: var(--primary);">Connected Sefirah: ${escapeHtml(sef.name)} (${escapeHtml(sef.meaning)})</div>
+            </div>
+          </div>
+
+          <div class="space-y-3 pt-2">
+            <h4 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--sage);">How This Parasha Meets Your Life</h4>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div class="card-soft p-4 space-y-1.5">
+                <div class="text-xs font-semibold" style="color: var(--rose);">♥ Family &amp; Relationships</div>
+                <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(p.life.family)}</p>
+              </div>
+              <div class="card-soft p-4 space-y-1.5">
+                <div class="text-xs font-semibold" style="color: var(--primary);">◈ Inner Peace &amp; Resilience</div>
+                <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(p.life.peace)}</p>
+              </div>
+              <div class="card-soft p-4 space-y-1.5">
+                <div class="text-xs font-semibold" style="color: var(--sage);">✦ Everyday Holiness</div>
+                <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(p.life.holiness)}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-2xl p-5 border flex flex-col sm:flex-row sm:items-center justify-between gap-4" style="background-color: var(--gold-soft); border-color: var(--gold);">
+            <div class="space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">This Week’s Question for Your Heart</div>
+              <p class="font-serif-editorial italic text-xl leading-snug" style="color: var(--ink);">&ldquo;${escapeHtml(p.prompt)}&rdquo;</p>
+            </div>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('reflectParashaBtn').addEventListener('click', () => {
+        state.checkInSefirahId = p.sefirahId;
+        state.activeContextParasha = `Parashat ${p.name}`;
+        document.getElementById('activePromptText').textContent = `“${p.prompt}”`;
+        renderCheckInControls();
+        renderTodayContext();
+        switchView('today');
+        document.getElementById('checkInForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        showToast(`Loaded Parashat ${p.name} reflection prompt`);
+      });
+    }
+
+    // ---------- RENDER CALENDAR ----------
+    function renderCalendar() {
+      const m = CALENDAR_MONTHS[state.selectedMonth];
+      document.getElementById('calMonthHeading').innerHTML = `${escapeHtml(m.name)} <span class="font-hebrew text-xl font-normal ml-2" style="color: var(--gold);">${escapeHtml(m.hebrewName)}</span>`;
+      document.getElementById('calMonthSubheading').textContent = m.range;
+
+      document.querySelectorAll('#monthTabs [data-month]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.month === state.selectedMonth);
+      });
+      document.querySelectorAll('#calFilterPills [data-filter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.filter === state.calFilter);
+      });
+
+      const grid = document.getElementById('calendarGrid');
+      const cells = [];
+      for (let i = 0; i < m.startDayOfWeek; i++) {
+        cells.push(`<div class="h-16 sm:h-20 rounded-xl opacity-30" style="background-color: var(--surface-soft);"></div>`);
+      }
+
+      for (let d = 1; d <= m.totalDays; d++) {
+        const ev = m.events[d];
+        const matchesFilter = state.calFilter === 'all' || (ev && ev.tags && ev.tags.includes(state.calFilter));
+        const isToday = (state.selectedMonth === 'tevet' && d === 11);
+        const isSelected = (state.selectedDayNum === d);
+        const shortGreg = formatShortGreg(m, d);
+
+        let dotsHtml = '';
+        if (ev && ev.tags) {
+          dotsHtml = '<div class="flex flex-wrap gap-1 mt-auto">' + ev.tags.map(t => {
+            const c = t === 'holiday' ? '#7A2E3A' : t === 'shabbat' ? '#1E3A5F' : t === 'rosh' ? '#B07D2B' : '#3D6252';
+            return `<span class="w-1.5 h-1.5 rounded-full" style="background-color: ${c};"></span>`;
+          }).join('') + '</div>';
+        }
+
+        cells.push(`
+          <button type="button" data-cal-day="${d}" class="cal-cell ${isToday ? 'is-today' : ''} ${isSelected ? 'selected' : ''} ${matchesFilter ? '' : 'opacity-30'} h-16 sm:h-20 p-1.5 sm:p-2 rounded-xl flex flex-col justify-between text-left">
+            <div class="flex items-start justify-between w-full">
+              <span class="text-sm font-semibold leading-none">${d}</span>
+              ${isToday ? `<span class="text-[9px] font-bold uppercase tracking-wider px-1 rounded" style="background-color: var(--gold-soft); color: var(--gold);">Today</span>` : `<span class="text-[9px] hidden sm:inline" style="color: var(--ink-muted);">${escapeHtml(shortGreg)}</span>`}
+            </div>
+            ${ev ? `<div class="text-[9px] leading-tight line-clamp-1 font-medium hidden sm:block" style="color: var(--primary);">${escapeHtml(ev.title.split('&')[0])}</div>` : ''}
+            ${dotsHtml}
+          </button>
+        `);
+      }
+
+      grid.innerHTML = cells.join('');
+      grid.querySelectorAll('[data-cal-day]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedDayNum = Number(btn.dataset.calDay);
+          renderCalendar();
+        });
+      });
+      renderCalendarDetail();
+    }
+
+    function renderCalendarDetail() {
+      const m = CALENDAR_MONTHS[state.selectedMonth];
+      const d = state.selectedDayNum;
+      const ev = m.events[d];
+      const isToday = (state.selectedMonth === 'tevet' && d === 11);
+      document.getElementById('calDetailPanel').innerHTML = `
+        <div class="space-y-1 border-b pb-3" style="border-color: var(--border);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider" style="color: var(--gold);">${isToday ? 'Today · Selected Day' : 'Selected Date'}</span>
+            <span class="font-hebrew text-sm" style="color: var(--ink-muted);">${escapeHtml(m.hebrewName)}</span>
+          </div>
+          <h3 class="font-serif-editorial text-3xl font-semibold">${d} ${escapeHtml(m.name.split(' ')[0])} 5787</h3>
+          <p class="text-xs" style="color: var(--ink-muted);">${escapeHtml(formatGregDate(m, d))}</p>
+        </div>
+        ${ev ? `
+          <div class="space-y-3">
+            <h4 class="font-serif-editorial text-xl font-semibold" style="color: var(--primary);">${escapeHtml(ev.title)}</h4>
+            <p class="text-sm leading-relaxed" style="color: var(--ink);">${escapeHtml(ev.detail)}</p>
+            <div class="card-soft p-3.5 space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Mystical Meaning</div>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(ev.mystical)}</p>
+            </div>
+          </div>
+        ` : `
+          <div class="space-y-3">
+            <p class="text-sm leading-relaxed" style="color: var(--ink-muted);">No major holiday or fast falls on this date—a peaceful weekday inside ${escapeHtml(m.name)}.</p>
+            <div class="card-soft p-3.5 space-y-1">
+              <div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Month Theme</div>
+              <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(m.mysticalTheme)}</p>
+            </div>
+          </div>
+        `}
+        <button id="jumpCheckInFromCal" type="button" class="btn-primary w-full py-2.5 rounded-full text-sm font-semibold">Check In for This Day</button>
+      `;
+      document.getElementById('jumpCheckInFromCal').addEventListener('click', () => {
+        state.activeContextDate = { monthKey: state.selectedMonth, dayNum: d };
+        renderTodayContext();
+        switchView('today');
+        showToast(`Loaded ${d} ${m.name.split(' ')[0]} 5787`);
+      });
+    }
+
+
+    function switchCalMode(mode) {
+      state.calMode = mode;
+      document.querySelectorAll('#calModeToggle [data-cal-mode]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.calMode === mode);
+      });
+      document.getElementById('calMonthContainer').classList.toggle('hidden', mode !== 'month');
+      document.getElementById('calYearContainer').classList.toggle('hidden', mode !== 'year');
+      if (mode === 'year') renderYearView();
+    }
+
+    function renderYearView() {
+      const yData = YEAR_HOLIDAYS[state.selectedYear] || YEAR_HOLIDAYS['5787'];
+      document.getElementById('yearNoteBadge').textContent = yData.note;
+      document.querySelectorAll('#yearTabs [data-year]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.year === state.selectedYear);
+      });
+      document.querySelectorAll('#yearFilterPills [data-yfilter]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.yfilter === state.yearFilter);
+      });
+
+      const q = (state.yearSearch || '').trim().toLowerCase();
+      const filtered = yData.holidays.filter(h => {
+        if (state.yearFilter !== 'all' && h.cat !== state.yearFilter) return false;
+        if (!q) return true;
+        return (h.name + ' ' + h.hebrew + ' ' + h.meaning + ' ' + h.dates + ' ' + h.season).toLowerCase().includes(q);
+      });
+
+      const container = document.getElementById('yearHolidaysGrid');
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="card-soft p-10 text-center text-sm" style="color: var(--ink-muted);">No matching holidays for that filter or search.</div>`;
+        return;
+      }
+
+      const todayISO = '2026-12-21';
+      const seasons = ['Autumn', 'Winter', 'Spring', 'Summer'];
+      const htmlParts = [];
+
+      seasons.forEach(season => {
+        const items = filtered.filter(h => h.season === season);
+        if (items.length === 0) return;
+        const seasonIcon = season === 'Autumn' ? '🍂' : season === 'Winter' ? '❄' : season === 'Spring' ? '✿' : '☀';
+        htmlParts.push(`
+          <div class="space-y-3">
+            <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider px-1" style="color: var(--gold);">
+              <span>${seasonIcon}</span><span>${season}</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              ${items.map(h => {
+                const isPast = h.startISO < todayISO;
+                const badgeColor = h.cat === 'high' ? 'var(--rose)' : h.cat === 'major' ? 'var(--primary)' : h.cat === 'fast' ? 'var(--ink-muted)' : 'var(--sage)';
+                const badgeBg = h.cat === 'high' ? 'var(--rose-soft)' : h.cat === 'major' ? 'var(--primary-soft)' : h.cat === 'fast' ? 'var(--surface-soft)' : 'var(--sage-soft)';
+                const badgeLabel = h.cat === 'high' ? 'High Holy Day' : h.cat === 'major' ? 'Major Festival' : h.cat === 'fast' ? 'Fast / Memory' : 'Minor & Cultural';
+                return `
+                  <article class="card p-5 flex flex-col justify-between gap-3 ${isPast ? 'opacity-70' : ''}">
+                    <div class="space-y-2">
+                      <div class="flex items-center justify-between gap-2">
+                        <span class="text-[10px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background-color: ${badgeBg}; color: ${badgeColor};">${badgeLabel}</span>
+                        <span class="text-[10px] font-medium" style="color: ${isPast ? 'var(--ink-muted)' : 'var(--gold)'};">${isPast ? 'Passed' : 'Upcoming'}</span>
+                      </div>
+                      <div>
+                        <h4 class="font-serif-editorial text-2xl font-semibold leading-tight">${escapeHtml(h.name)}</h4>
+                        <div class="font-hebrew text-sm" style="color: var(--primary);">${escapeHtml(h.hebrew)}</div>
+                      </div>
+                      <div class="text-xs font-semibold" style="color: var(--ink);">${escapeHtml(h.dates)}</div>
+                      <p class="text-xs leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(h.meaning)}</p>
+                    </div>
+                    ${h.jumpMonth ? `
+                      <button type="button" data-jump-month="${h.jumpMonth}" data-jump-day="${h.jumpDay}" class="text-xs font-semibold text-left underline pt-2 border-t" style="border-color: var(--border); color: var(--primary);">
+                        Open in Month View &rarr;
+                      </button>
+                    ` : ''}
+                  </article>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `);
+      });
+
+      container.innerHTML = htmlParts.join('');
+      container.querySelectorAll('[data-jump-month]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedMonth = btn.dataset.jumpMonth;
+          state.selectedDayNum = Number(btn.dataset.jumpDay);
+          switchCalMode('month');
+          renderCalendar();
+        });
+      });
+    }
+
+    // ---------- RENDER DATABASE ----------
+    function renderDatabaseCategories() {
+      const container = document.getElementById('dbCategoryPills');
+      container.innerHTML = DB_CATEGORIES.map(cat => {
+        const label = cat === 'My Treasury' ? `My Treasury (${state.bookmarks.length})` : cat;
+        return `<button type="button" data-db-cat="${cat}" class="filter-pill ${state.dbCategory === cat ? 'active' : ''} px-3.5 py-1.5 rounded-full text-xs">${escapeHtml(label)}</button>`;
+      }).join('');
+      container.querySelectorAll('[data-db-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.dbCategory = btn.dataset.dbCat;
+          renderDatabaseCategories();
+          renderDatabaseGrid();
+        });
+      });
+    }
+
+    function renderDatabaseGrid() {
+      const q = state.dbSearch.trim().toLowerCase();
+      const filtered = DATABASE_ENTRIES.filter(entry => {
+        if (state.dbCategory === 'My Treasury' && !state.bookmarks.includes(entry.id)) return false;
+        if (state.dbCategory !== 'All' && state.dbCategory !== 'My Treasury' && entry.category !== state.dbCategory) return false;
+        if (!q) return true;
+        return [entry.title, entry.hebrew, entry.category, entry.tagline, entry.summary, entry.mystical, entry.history, entry.practice].join(' ').toLowerCase().includes(q);
+      });
+      document.getElementById('dbCountLabel').textContent = `${filtered.length} entr${filtered.length === 1 ? 'y' : 'ies'}`;
+      const grid = document.getElementById('dbGrid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 card-soft"><div class="font-serif-editorial text-2xl mb-1">No matching teachings yet</div><p class="text-sm" style="color: var(--ink-muted);">Try clearing your search or choosing another category.</p></div>`;
+        return;
+      }
+      grid.innerHTML = filtered.map(entry => {
+        const saved = state.bookmarks.includes(entry.id);
+        return `
+          <article class="card p-5 flex flex-col justify-between gap-4 hover:border-[#B07D2B]">
+            <div class="space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <span class="text-[11px] font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background-color: var(--gold-soft); color: var(--gold);">${escapeHtml(entry.category)}</span>
+                <button type="button" data-toggle-bookmark="${entry.id}" title="${saved ? 'Remove from Treasury' : 'Save to Treasury'}" class="text-base leading-none transition hover:scale-110" style="color: ${saved ? '#B07D2B' : 'var(--ink-muted)'};">${saved ? '★' : '☆'}</button>
+              </div>
+              <div>
+                <h3 class="font-serif-editorial text-2xl font-semibold leading-tight">${escapeHtml(entry.title)}</h3>
+                <div class="font-hebrew text-sm mt-0.5" style="color: var(--primary);">${escapeHtml(entry.hebrew)}</div>
+              </div>
+              <p class="text-xs italic" style="color: var(--ink-muted);">${escapeHtml(entry.tagline)}</p>
+              <p class="text-sm leading-relaxed line-clamp-3" style="color: var(--ink-muted);">${escapeHtml(entry.summary)}</p>
+            </div>
+            <button type="button" data-open-entry="${entry.id}" class="text-xs font-semibold text-left underline pt-2 border-t" style="border-color: var(--border); color: var(--primary);">Read full teaching &amp; living practice &rarr;</button>
+          </article>
+        `;
+      }).join('');
+      grid.querySelectorAll('[data-open-entry]').forEach(btn => btn.addEventListener('click', () => openEntryModal(btn.dataset.openEntry)));
+      grid.querySelectorAll('[data-toggle-bookmark]').forEach(btn => btn.addEventListener('click', () => toggleBookmark(btn.dataset.toggleBookmark)));
+    }
+
+    function toggleBookmark(entryId) {
+      const idx = state.bookmarks.indexOf(entryId);
+      if (idx >= 0) { state.bookmarks.splice(idx, 1); showToast('Removed from My Treasury'); }
+      else { state.bookmarks.push(entryId); showToast('Saved to My Treasury ★'); }
+      safeSave('or_olam_bookmarks', state.bookmarks);
+      renderDatabaseCategories();
+      renderDatabaseGrid();
+    }
+
+    function openEntryModal(entryId) {
+      const entry = DATABASE_ENTRIES.find(e => e.id === entryId);
+      if (!entry) return;
+      const saved = state.bookmarks.includes(entry.id);
+      const modal = document.getElementById('entryModal');
+      document.getElementById('entryModalContent').innerHTML = `
+        <div class="space-y-1.5 border-b pb-4" style="border-color: var(--border);">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background-color: var(--gold-soft); color: var(--gold);">${escapeHtml(entry.category)}</span>
+            <span class="font-hebrew text-base" style="color: var(--primary);">${escapeHtml(entry.hebrew)}</span>
+          </div>
+          <h3 class="font-serif-editorial text-3xl sm:text-4xl font-semibold">${escapeHtml(entry.title)}</h3>
+          <p class="text-sm italic" style="color: var(--ink-muted);">${escapeHtml(entry.tagline)}</p>
+        </div>
+        <div class="space-y-4 text-sm leading-relaxed">
+          <div><h4 class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--gold);">The Mystical &amp; Inner Meaning</h4><p>${escapeHtml(entry.mystical)}</p></div>
+          <div><h4 class="text-xs font-semibold uppercase tracking-wider mb-1" style="color: var(--rose);">Historical &amp; Cultural Roots</h4><p>${escapeHtml(entry.history)}</p></div>
+          <div class="card-soft p-4 space-y-1"><h4 class="text-xs font-semibold uppercase tracking-wider" style="color: var(--sage);">A Living Practice</h4><p style="color: var(--ink);">${escapeHtml(entry.practice)}</p></div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button id="modalBookmarkBtn" type="button" class="btn-primary px-5 py-2 rounded-full text-sm font-semibold">${saved ? '★ Saved in My Treasury' : '☆ Save to My Treasury'}</button>
+          <button id="modalDoneBtn" type="button" class="px-4 py-2 rounded-full border text-sm font-medium" style="border-color: var(--border); color: var(--ink);">Close</button>
+        </div>
+      `;
+      modal.classList.remove('hidden'); modal.classList.add('flex');
+      document.getElementById('modalBookmarkBtn').addEventListener('click', () => { toggleBookmark(entry.id); openEntryModal(entry.id); });
+      document.getElementById('modalDoneBtn').addEventListener('click', () => { modal.classList.add('hidden'); modal.classList.remove('flex'); });
+    }
+
+    // ---------- RENDER TREE OF LIFE ----------
+    function renderTree() {
+      const layer = document.getElementById('sefirotNodesLayer');
+      layer.innerHTML = SEFIROT.map(s => `
+        <button type="button" data-sef-node="${s.id}" class="sef-node ${s.id === state.selectedSefirahId ? 'active' : ''} absolute -translate-x-1/2 -translate-y-1/2 rounded-full flex flex-col items-center justify-center w-16 h-16 sm:w-20 sm:h-20 text-white shadow-lg border-2" style="left: ${s.x}%; top: ${s.y}%; background: radial-gradient(circle at 30% 30%, ${s.color}, #152136); border-color: rgba(244,210,138,0.85);">
+          <span class="font-hebrew text-xs sm:text-sm leading-none">${escapeHtml(s.hebrew)}</span>
+          <span class="text-[9px] sm:text-[10px] font-semibold tracking-tight leading-tight mt-0.5">${escapeHtml(s.name)}</span>
+        </button>
+      `).join('');
+      layer.querySelectorAll('[data-sef-node]').forEach(btn => btn.addEventListener('click', () => { state.selectedSefirahId = btn.dataset.sefNode; renderTree(); }));
+
+      const s = SEFIROT.find(x => x.id === state.selectedSefirahId) || SEFIROT[5];
+      document.getElementById('sefDetailPanel').innerHTML = `
+        <div class="space-y-1.5 border-b pb-4" style="border-color: var(--border);">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-semibold uppercase tracking-wider px-2.5 py-0.5 rounded-full" style="background-color: var(--gold-soft); color: var(--gold);">Pillar of ${escapeHtml(s.pillar)}</span>
+            <span class="font-hebrew text-2xl" style="color: var(--primary);">${escapeHtml(s.hebrew)}</span>
+          </div>
+          <h3 class="font-serif-editorial text-3xl sm:text-4xl font-semibold">${escapeHtml(s.name)}</h3>
+          <p class="text-sm font-medium" style="color: var(--ink-muted);">${escapeHtml(s.meaning)}</p>
+        </div>
+        <p class="text-sm leading-relaxed">${escapeHtml(s.summary)}</p>
+        <div class="space-y-3 text-sm">
+          <div class="card-soft p-4 space-y-1"><div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--sage);">In Everyday Life</div><p class="leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(s.experience)}</p></div>
+          <div class="card-soft p-4 space-y-1"><div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--rose);">When Out of Balance</div><p class="leading-relaxed" style="color: var(--ink-muted);">${escapeHtml(s.imbalance)}</p></div>
+          <div class="card-soft p-4 space-y-1"><div class="text-[11px] font-semibold uppercase tracking-wider" style="color: var(--gold);">Contemplative Prompt</div><p class="font-serif-editorial italic text-lg leading-snug" style="color: var(--primary);">&ldquo;${escapeHtml(s.prompt)}&rdquo;</p></div>
+        </div>
+        <button id="setFocusFromTreeBtn" type="button" class="btn-primary w-full py-2.5 rounded-full text-sm font-semibold">Set ${escapeHtml(s.name)} as Today&rsquo;s Check-In Focus</button>
+      `;
+      document.getElementById('setFocusFromTreeBtn').addEventListener('click', () => {
+        state.checkInSefirahId = s.id;
+        document.getElementById('activePromptText').textContent = `“${s.prompt}”`;
+        renderCheckInControls();
+        renderTodayContext();
+        switchView('today');
+        showToast(`${s.name} set as today’s focus`);
+      });
+    }
+
+    // ---------- SHARE / EXPORT / SYNC ----------
+    function buildJournalText() {
+      const lines = ['Or Olam — Personal Jewish Reflection Journal', '==============================================', ''];
+      state.reflections.forEach(r => {
+        lines.push(`${r.hebrewDate} | Focus: ${r.sefirahName} | Presence: ${r.mood}`);
+        if (r.gratitude) lines.push(`Gratitude: ${r.gratitude}`);
+        if (r.note) lines.push(`Reflection: ${r.note}`);
+        lines.push('---');
+      });
+      return lines.join('\n');
+    }
+
+    async function shareOrDownloadText() {
+      if (state.reflections.length === 0) { showToast('Save a reflection first to back up'); return; }
+      const text = buildJournalText();
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: 'Or Olam Reflections', text });
+          showToast('Opened share sheet');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      downloadBlob(text, 'or-olam-reflections.txt', 'text/plain;charset=utf-8');
+      showToast('Journal downloaded (.txt)');
+    }
+
+    function downloadBlob(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url; a.download = filename;
+      document.body.appendChild(a); a.click(); a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    async function pushToGoogleDoc(entry) {
+      if (!state.docSyncEnabled || !state.docSyncUrl) return;
+      try {
+        await fetch(state.docSyncUrl, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(entry)
+        });
+        showToast('Saved locally & sent to Google Doc');
+      } catch (e) {
+        showToast('Saved locally (Google Doc sync offline)');
+      }
+    }
+
+    // ---------- EVENT BINDINGS ----------
+    function initEvents() {
+      document.querySelectorAll('[data-view]').forEach(btn => btn.addEventListener('click', () => switchView(btn.dataset.view)));
+      document.getElementById('brandBtn').addEventListener('click', () => switchView('today'));
+      document.getElementById('openTreeFromToday').addEventListener('click', () => switchView('tree'));
+      document.getElementById('openCalFromToday').addEventListener('click', () => switchView('calendar'));
+      document.getElementById('openParashaFromToday').addEventListener('click', () => switchView('parasha'));
+
+      document.getElementById('returnTodayBtn').addEventListener('click', () => {
+        state.activeContextDate = { monthKey: 'tevet', dayNum: 11 };
+        renderTodayContext();
+      });
+
+      document.getElementById('themeBtn').addEventListener('click', () => {
+        state.theme = state.theme === 'twilight' ? 'parchment' : 'twilight';
+        safeSave('or_olam_theme', state.theme);
+        applyComfortSettings();
+      });
+      document.getElementById('fontSizeBtn').addEventListener('click', () => {
+        state.fontLarge = !state.fontLarge;
+        safeSave('or_olam_font_large', state.fontLarge);
+        applyComfortSettings();
+      });
+
+      // Sync Modal
+      const syncModal = document.getElementById('syncModal');
+      document.getElementById('syncBtn').addEventListener('click', () => {
+        document.getElementById('docSyncUrlInput').value = state.docSyncUrl || '';
+        document.getElementById('docSyncToggle').checked = !!state.docSyncEnabled;
+        updateStorageHealthUI();
+        syncModal.classList.remove('hidden'); syncModal.classList.add('flex');
+      });
+      document.getElementById('closeSyncModalBtn').addEventListener('click', () => {
+        syncModal.classList.add('hidden'); syncModal.classList.remove('flex');
+      });
+      syncModal.addEventListener('click', (e) => {
+        if (e.target.id === 'syncModal') { syncModal.classList.add('hidden'); syncModal.classList.remove('flex'); }
+      });
+
+      document.getElementById('saveSyncSettingsBtn').addEventListener('click', () => {
+        state.docSyncUrl = document.getElementById('docSyncUrlInput').value.trim();
+        state.docSyncEnabled = document.getElementById('docSyncToggle').checked && !!state.docSyncUrl;
+        safeSave('or_olam_doc_url', state.docSyncUrl);
+        safeSave('or_olam_doc_enabled', state.docSyncEnabled);
+        showToast(state.docSyncEnabled ? 'Google Doc sync enabled' : 'Sync settings saved');
+      });
+
+      document.getElementById('shareJournalBtn').addEventListener('click', shareOrDownloadText);
+      document.getElementById('exportTxtBtn').addEventListener('click', shareOrDownloadText);
+      document.getElementById('exportJsonBtn').addEventListener('click', () => {
+        const payload = JSON.stringify({
+          exportedAt: new Date().toISOString(),
+          reflections: state.reflections,
+          bookmarks: state.bookmarks
+        }, null, 2);
+        downloadBlob(payload, 'or-olam-backup.json', 'application/json');
+        showToast('Full backup downloaded (.json)');
+      });
+
+      document.getElementById('importJsonInput').addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const parsed = JSON.parse(reader.result);
+            if (Array.isArray(parsed.reflections)) {
+              state.reflections = parsed.reflections;
+              safeSave('or_olam_reflections', state.reflections);
+            }
+            if (Array.isArray(parsed.bookmarks)) {
+              state.bookmarks = parsed.bookmarks;
+              safeSave('or_olam_bookmarks', state.bookmarks);
+            }
+            renderReflections();
+            renderDatabaseCategories();
+            renderDatabaseGrid();
+            showToast('Backup restored successfully');
+          } catch (err) {
+            showToast('Could not read that backup file');
+          }
+        };
+        reader.readAsText(file);
+        e.target.value = '';
+      });
+
+      // Check-in controls
+      document.getElementById('promptShuffleBtn').addEventListener('click', () => {
+        state.promptIndex = (state.promptIndex + 1) % REFLECTION_PROMPTS.length;
+        document.getElementById('activePromptText').textContent = `“${REFLECTION_PROMPTS[state.promptIndex]}”`;
+      });
+
+      document.getElementById('checkInForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const gratitude = document.getElementById('gratitudeInput').value.trim();
+        const note = document.getElementById('reflectionInput').value.trim();
+        if (!gratitude && !note) { showToast('Add a word of gratitude or reflection first'); return; }
+        const m = CALENDAR_MONTHS[state.activeContextDate.monthKey];
+        const sef = SEFIROT.find(x => x.id === state.checkInSefirahId) || SEFIROT[5];
+        const entry = {
+          id: 'ref_' + Date.now(),
+          hebrewDate: `${state.activeContextDate.dayNum} ${m.name.split(' ')[0]} 5787`,
+          gregorianDate: formatGregDate(m, state.activeContextDate.dayNum),
+          parasha: state.activeContextParasha,
+          sefirahName: `${sef.name} (${sef.meaning})`,
+          mood: state.selectedMood,
+          gratitude, note,
+          timestamp: new Date().toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' })
+        };
+        state.reflections.unshift(entry);
+        safeSave('or_olam_reflections', state.reflections);
+        document.getElementById('gratitudeInput').value = '';
+        document.getElementById('reflectionInput').value = '';
+        renderReflections();
+        if (state.docSyncEnabled && state.docSyncUrl) {
+          await pushToGoogleDoc(entry);
+        } else {
+          showToast('Check-in saved privately');
+        }
+      });
+
+      // Calendar Month / Year Toggle & Year Controls
+      document.querySelectorAll('#calModeToggle [data-cal-mode]').forEach(btn => {
+        btn.addEventListener('click', () => switchCalMode(btn.dataset.calMode));
+      });
+      document.querySelectorAll('#yearTabs [data-year]').forEach(btn => {
+        btn.addEventListener('click', () => { state.selectedYear = btn.dataset.year; renderYearView(); });
+      });
+      document.querySelectorAll('#yearFilterPills [data-yfilter]').forEach(btn => {
+        btn.addEventListener('click', () => { state.yearFilter = btn.dataset.yfilter; renderYearView(); });
+      });
+      document.getElementById('yearSearchInput').addEventListener('input', (e) => {
+        state.yearSearch = e.target.value;
+        renderYearView();
+      });
+
+      // Calendar & DB
+      document.querySelectorAll('#monthTabs [data-month]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedMonth = btn.dataset.month;
+          state.selectedDayNum = state.selectedMonth === 'tevet' ? 11 : 1;
+          renderCalendar();
+        });
+      });
+      document.querySelectorAll('#calFilterPills [data-filter]').forEach(btn => {
+        btn.addEventListener('click', () => { state.calFilter = btn.dataset.filter; renderCalendar(); });
+      });
+      document.getElementById('dbSearchInput').addEventListener('input', (e) => { state.dbSearch = e.target.value; renderDatabaseGrid(); });
+
+      // Modals escape
+      document.getElementById('closeModalBtn').addEventListener('click', () => {
+        document.getElementById('entryModal').classList.add('hidden');
+        document.getElementById('entryModal').classList.remove('flex');
+      });
+      document.getElementById('entryModal').addEventListener('click', (e) => {
+        if (e.target.id === 'entryModal') {
+          document.getElementById('entryModal').classList.add('hidden');
+          document.getElementById('entryModal').classList.remove('flex');
+        }
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.getElementById('entryModal').classList.add('hidden');
+          document.getElementById('entryModal').classList.remove('flex');
+          document.getElementById('syncModal').classList.add('hidden');
+          document.getElementById('syncModal').classList.remove('flex');
+        }
+      });
+    }
+
+    // ---------- BOOT ----------
+    window.addEventListener('DOMContentLoaded', async () => {
+      idbInstance = await openOrOlamDB();
+      state.theme = await loadPersisted('or_olam_theme', 'parchment');
+      state.fontLarge = await loadPersisted('or_olam_font_large', false);
+      state.reflections = await loadPersisted('or_olam_reflections', []);
+      state.bookmarks = await loadPersisted('or_olam_bookmarks', []);
+      state.docSyncUrl = await loadPersisted('or_olam_doc_url', '');
+      state.docSyncEnabled = await loadPersisted('or_olam_doc_enabled', false);
+
+      applyComfortSettings();
+      updateStorageHealthUI();
+      initEvents();
+      renderTodayContext();
+      renderCheckInControls();
+      renderReflections();
+      renderParashaView();
+      renderCalendar();
+      renderYearView();
+      renderDatabaseCategories();
+      renderDatabaseGrid();
+      renderTree();
+
+      // Register offline service worker (safe on HTTPS / GitHub Pages)
+      if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    });
+  </script>
+</body>
+</html>
