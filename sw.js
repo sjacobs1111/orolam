@@ -1,4 +1,4 @@
-const CACHE_NAME = 'or-olam-v3';
+const CACHE_NAME = 'or-olam-v4';
 const ASSETS = [
   './',
   './index.html',

@@ -1242,6 +1242,87 @@
       activeContextParasha: 'Parashat Vayechi'
     };
 
+    // ---------- LIVE REAL-TIME HEBREW & GREGORIAN DATE ENGINE ----------
+    function getActualTodayLocal() {
+      const now = new Date();
+      return new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    }
+
+    function getActualTodayISO() {
+      const d = getActualTodayLocal();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function getHebrewDateInfo(dateObj) {
+      try {
+        const parts = new Intl.DateTimeFormat('en-US-u-ca-hebrew', {
+          day: 'numeric', month: 'long', year: 'numeric'
+        }).formatToParts(dateObj);
+        const day = Number((parts.find(p => p.type === 'day') || {}).value) || 1;
+        const month = (parts.find(p => p.type === 'month') || {}).value || 'Tevet';
+        const year = Number((parts.find(p => p.type === 'year') || {}).value) || 5787;
+
+        let hebrewScript = '';
+        try {
+          hebrewScript = new Intl.DateTimeFormat('he-IL-u-ca-hebrew', {
+            day: 'numeric', month: 'long', year: 'numeric'
+          }).format(dateObj);
+        } catch (e) {}
+
+        return {
+          day,
+          month,
+          year,
+          formatted: `${day} ${month} ${year}`,
+          shortLabel: `${day} ${month}`,
+          hebrewScript
+        };
+      } catch (e) {
+        return { day: 1, month: 'Tevet', year: 5787, formatted: 'Tevet 5787', shortLabel: 'Tevet', hebrewScript: '' };
+      }
+    }
+
+    function findCalendarContextForDate(dateObj) {
+      const target = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      for (const [mKey, mObj] of Object.entries(CALENDAR_MONTHS)) {
+        const start = new Date(mObj.gregStart.getFullYear(), mObj.gregStart.getMonth(), mObj.gregStart.getDate());
+        const diffDays = Math.round((target.getTime() - start.getTime()) / 86400000);
+        if (diffDays >= 0 && diffDays < mObj.totalDays) {
+          return { monthKey: mKey, dayNum: diffDays + 1, inRange: true };
+        }
+      }
+      return { monthKey: 'tevet', dayNum: 1, inRange: false };
+    }
+
+    function getCurrentParashaForDate(dateObj) {
+      const iso = `${dateObj.getFullYear()}-${String(dateObj.getMonth() + 1).padStart(2, '0')}-${String(dateObj.getDate()).padStart(2, '0')}`;
+      // Return the first Parasha whose Shabbat date is today or upcoming
+      for (const p of PARASHOT) {
+        const pd = new Date(p.shabbatDate);
+        if (!isNaN(pd.getTime())) {
+          const pIso = `${pd.getFullYear()}-${String(pd.getMonth() + 1).padStart(2, '0')}-${String(pd.getDate()).padStart(2, '0')}`;
+          if (pIso >= iso) return p;
+        }
+      }
+      return PARASHOT[0];
+    }
+
+    function syncLiveTodayState() {
+      const today = getActualTodayLocal();
+      const ctx = findCalendarContextForDate(today);
+      const activeP = getCurrentParashaForDate(today);
+      PARASHOT.forEach(p => { p.current = (p.id === activeP.id); });
+      state.selectedParashaId = activeP.id;
+      state.activeContextParasha = `Parashat ${activeP.name}`;
+      if (ctx.inRange) {
+        state.selectedMonth = ctx.monthKey;
+        state.selectedDayNum = ctx.dayNum;
+        state.activeContextDate = { monthKey: ctx.monthKey, dayNum: ctx.dayNum, customDate: null };
+      } else {
+        state.activeContextDate = { monthKey: 'tevet', dayNum: 1, customDate: today };
+      }
+    }
+
     // ---------- UI HELPERS ----------
     let toastTimer = null;
     function showToast(msg) {
@@ -1300,32 +1381,49 @@
 
     // ---------- RENDER TODAY VIEW ----------
     function renderTodayContext() {
-      const { monthKey, dayNum } = state.activeContextDate;
+      const todayReal = getActualTodayLocal();
+      const todayCtx = findCalendarContextForDate(todayReal);
+      const todayHeb = getHebrewDateInfo(todayReal);
+
+      const { monthKey, dayNum, customDate } = state.activeContextDate;
+      const isActualToday = customDate
+        ? (customDate.toDateString() === todayReal.toDateString())
+        : (todayCtx.inRange && monthKey === todayCtx.monthKey && dayNum === todayCtx.dayNum);
+
       const monthObj = CALENDAR_MONTHS[monthKey];
-      const ev = monthObj.events[dayNum] || null;
-      const isActualToday = (monthKey === 'tevet' && dayNum === 11);
+      const displayDateObj = customDate
+        ? customDate
+        : (() => {
+            const d = new Date(monthObj.gregStart.getTime());
+            d.setDate(d.getDate() + (dayNum - 1));
+            return d;
+          })();
+      const dispHeb = getHebrewDateInfo(displayDateObj);
+      const ev = customDate ? null : (monthObj.events[dayNum] || null);
+      const activeP = getCurrentParashaForDate(displayDateObj);
 
       document.getElementById('todayBadge').textContent = isActualToday ? 'Today in the Jewish World' : 'Viewing Selected Day';
-      document.getElementById('returnTodayBtn').classList.toggle('hidden', isActualToday);
+      const returnBtn = document.getElementById('returnTodayBtn');
+      returnBtn.classList.toggle('hidden', isActualToday);
+      returnBtn.textContent = `Return to Today (${todayHeb.shortLabel})`;
 
-      document.getElementById('heroHebrewDate').textContent = `${dayNum} ${monthObj.name.split(' ')[0]} 5787`;
-      document.getElementById('heroHebrewScript').textContent = isActualToday ? 'י״א בְּטֵבֵת תשפ״ז' : monthObj.hebrewName;
-      document.getElementById('heroGregorianSubtitle').textContent = `${formatGregDate(monthObj, dayNum)} · ${ev && ev.title ? ev.title : 'Ordinary Sacred Day'}`;
+      const gregText = displayDateObj.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+      document.getElementById('heroHebrewDate').textContent = dispHeb.formatted;
+      document.getElementById('heroHebrewScript').textContent = dispHeb.hebrewScript || monthObj.hebrewName;
+      document.getElementById('heroGregorianSubtitle').textContent = `${gregText} · ${ev && ev.title ? ev.title : 'Week of Parashat ' + activeP.name}`;
 
       if (ev && ev.mystical) {
         document.getElementById('heroDailyBlessing').textContent = `“${ev.mystical}”`;
-        document.getElementById('todayMysticalTitle').textContent = isActualToday ? 'Hidden Light in Deep Winter' : ev.title;
-        document.getElementById('todayMysticalBody').textContent = isActualToday
-          ? 'Tevet arrives right as Chanukah’s outer flames settle and the nights reach their longest stillness. In Kabbalistic tradition, this is the season when light turns inward—inviting quiet steadiness, healing old fractures, and noticing the spark hidden inside ordinary days.'
-          : monthObj.mysticalTheme;
+        document.getElementById('todayMysticalTitle').textContent = ev.title;
+        document.getElementById('todayMysticalBody').textContent = monthObj.mysticalTheme;
       } else {
         document.getElementById('heroDailyBlessing').textContent = `“${monthObj.mysticalTheme}”`;
-        document.getElementById('todayMysticalTitle').textContent = `The Spirit of ${monthObj.name.split(' ')[0]}`;
+        document.getElementById('todayMysticalTitle').textContent = `The Spirit of ${dispHeb.month}`;
         document.getElementById('todayMysticalBody').textContent = monthObj.mysticalTheme;
       }
 
       const historyList = document.getElementById('todayHistoryList');
-      if (isActualToday) {
+      if (monthKey === 'tevet' && dayNum === 11 && !customDate) {
         historyList.innerHTML = `
           <li><strong style="color: var(--ink);">Purim Mezhibuzh (1648):</strong> Remembered locally as a minor Purim honoring the town’s unexpected deliverance during the Chmielnicki Uprising.</li>
           <li><strong style="color: var(--ink);">Expulsion from Austria (1668):</strong> A solemn reminder of endurance and the precious gift of sanctuary and belonging.</li>
@@ -1335,17 +1433,17 @@
       } else {
         historyList.innerHTML = `<li>Every ordinary weekday in Jewish tradition carries quiet holiness—what we tend to with gratitude, patience, and kindness becomes part of living history.</li>`;
       }
-      document.getElementById('todaySeasonLabel').textContent = `${monthObj.name} · Jewish Calendar`;
+      document.getElementById('todaySeasonLabel').textContent = `${dispHeb.month} ${dispHeb.year} · Jewish Calendar`;
 
+      document.getElementById('todayParashaTitle').textContent = `Parashat ${activeP.name}`;
+      document.getElementById('todayParashaRef').textContent = `${activeP.torahRef} · Haftarah: ${activeP.haftarahRef}`;
+      const hookEl = document.getElementById('todayParashaLifeHook');
+      if (hookEl) hookEl.textContent = activeP.story.slice(0, 170) + (activeP.story.length > 170 ? '…' : '');
       const studyList = document.getElementById('todayStudyList');
-      if (isActualToday && ev && ev.study) {
-        document.getElementById('todayParashaTitle').textContent = 'Parashat Vayechi';
-        document.getElementById('todayParashaRef').textContent = 'Genesis 47:28–50:26 · Haftarah: 1 Kings 2:1–12';
-        studyList.innerHTML = ev.study.map(s => `<div>• ${escapeHtml(s)}</div>`).join('');
+      if (ev && ev.study) {
+        studyList.innerHTML = ev.study.map(x => `<div>• ${escapeHtml(x)}</div>`).join('');
       } else {
-        document.getElementById('todayParashaTitle').textContent = ev && ev.tags && ev.tags.includes('shabbat') ? ev.title : 'Weekly Torah Rhythm';
-        document.getElementById('todayParashaRef').textContent = formatGregDate(monthObj, dayNum);
-        studyList.innerHTML = `<div>• Open the Parasha Guide to explore how this week’s story connects to daily life.</div>`;
+        studyList.innerHTML = `<div>• Shabbat ${escapeHtml(activeP.shabbatDate)} — ${escapeHtml(activeP.meaning)}</div>`;
       }
 
       const sef = SEFIROT.find(s => s.id === state.checkInSefirahId) || SEFIROT[5];
@@ -1761,7 +1859,8 @@
       for (let d = 1; d <= m.totalDays; d++) {
         const ev = m.events[d];
         const matchesFilter = state.calFilter === 'all' || (ev && ev.tags && ev.tags.includes(state.calFilter));
-        const isToday = (state.selectedMonth === 'tevet' && d === 11);
+        const todayCtx = findCalendarContextForDate(getActualTodayLocal());
+        const isToday = (todayCtx.inRange && state.selectedMonth === todayCtx.monthKey && d === todayCtx.dayNum);
         const isSelected = (state.selectedDayNum === d);
         const shortGreg = formatShortGreg(m, d);
 
@@ -1871,7 +1970,7 @@
         return;
       }
 
-      const todayISO = '2026-12-21';
+      const todayISO = getActualTodayISO();
       const seasons = ['Autumn', 'Winter', 'Spring', 'Summer'];
       const htmlParts = [];
 
@@ -2121,8 +2220,10 @@
       document.getElementById('openParashaFromToday').addEventListener('click', () => switchView('parasha'));
 
       document.getElementById('returnTodayBtn').addEventListener('click', () => {
-        state.activeContextDate = { monthKey: 'tevet', dayNum: 11 };
+        syncLiveTodayState();
         renderTodayContext();
+        renderParashaView();
+        renderCalendar();
       });
 
       document.getElementById('themeBtn').addEventListener('click', () => {
@@ -2308,8 +2409,8 @@
         const sef = SEFIROT.find(x => x.id === state.checkInSefirahId) || SEFIROT[5];
         const entry = {
           id: 'ref_' + Date.now(),
-          hebrewDate: `${state.activeContextDate.dayNum} ${m.name.split(' ')[0]} 5787`,
-          gregorianDate: formatGregDate(m, state.activeContextDate.dayNum),
+          hebrewDate: getHebrewDateInfo(state.activeContextDate.customDate || (() => { const d = new Date(m.gregStart.getTime()); d.setDate(d.getDate() + (state.activeContextDate.dayNum - 1)); return d; })()).formatted,
+          gregorianDate: (state.activeContextDate.customDate || (() => { const d = new Date(m.gregStart.getTime()); d.setDate(d.getDate() + (state.activeContextDate.dayNum - 1)); return d; })()).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }),
           parasha: state.activeContextParasha,
           sefirahName: `${sef.name} (${sef.meaning})`,
           mood: state.selectedMood,
@@ -2393,6 +2494,7 @@
       state.docSyncUrl = await loadPersisted('or_olam_doc_url', '');
       state.docSyncEnabled = await loadPersisted('or_olam_doc_enabled', false);
 
+      syncLiveTodayState();
       applyComfortSettings();
       updateStorageHealthUI();
       initEvents();
@@ -2407,6 +2509,20 @@
       renderDatabaseCategories();
       renderDatabaseGrid();
       renderTree();
+
+      // Automatically refresh today's Hebrew date & Parasha when app reopens on a new day
+      let lastKnownDayISO = getActualTodayISO();
+      document.addEventListener('visibilitychange', () => {
+        if (!document.hidden && getActualTodayISO() !== lastKnownDayISO) {
+          lastKnownDayISO = getActualTodayISO();
+          syncLiveTodayState();
+          renderTodayContext();
+          renderMagic10();
+          renderParashaView();
+          renderCalendar();
+          renderYearView();
+        }
+      });
 
       // Register offline service worker (safe on HTTPS / GitHub Pages)
       if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
